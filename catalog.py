@@ -1,9 +1,9 @@
-﻿"""
-Curated High-Signal Tech Reel Catalog and Anti-Hype Knowledge Base.
+"""
+Curated High-Signal Tech Reel Catalog and Anti-Hype Knowledge Base (v4.0 Ultra).
 """
 
-from typing import List
-from models import Reel, Category, Difficulty
+from typing import List, Dict
+from models import Reel, Category, Difficulty, LearningLadderNode
 
 TECH_REELS_CATALOG: List[Reel] = [
     # -------------------------------------------------------------
@@ -23,7 +23,17 @@ TECH_REELS_CATALOG: List[Reel] = [
         is_hype_clickbait=False,
         target_category=Category.DSA,
         difficulty=Difficulty.BEGINNER,
-        learning_takeaway="Demystifies recursive tree traversals by connecting whiteboard panic to intuitive call stack frames."
+        learning_takeaway="Demystifies recursive tree traversals by connecting whiteboard panic to intuitive call stack frames.",
+        prerequisites=["Basic Pointers", "Call Stack Basics"],
+        related_concepts=["Tree Inversion", "Post-Order Traversal", "Heap Sort", "Trie Nodes"],
+        learning_value=0.95,
+        ladder_nodes=[
+            LearningLadderNode(1, "Call Stack Frames & Recursion Base Cases", Difficulty.BEGINNER, "15 mins", "None", "dsa_01", "Understanding how recursion allocates stack frames."),
+            LearningLadderNode(2, "Binary Tree Node Pointer Manipulation", Difficulty.BEGINNER, "20 mins", "Call Stack", "dsa_01", "Swapping left and right children recursively."),
+            LearningLadderNode(3, "Depth-First vs Breadth-First Space Complexity", Difficulty.INTERMEDIATE, "30 mins", "Tree Traversals", "dsa_01", "Analyzing O(H) recursion stack vs O(W) BFS queue."),
+            LearningLadderNode(4, "Iterative Inversion with Explicit Stacks", Difficulty.INTERMEDIATE, "45 mins", "Pointers & Loops", "dsa_02", "Eliminating recursion stack overflows in production."),
+            LearningLadderNode(5, "Spatial Partitioning & Tree Balancing (AVL/Red-Black)", Difficulty.ADVANCED, "60 mins", "Tree Traversals", "other_01", "Self-balancing structures in production databases.")
+        ]
     ),
     Reel(
         id="dsa_02",
@@ -39,7 +49,10 @@ TECH_REELS_CATALOG: List[Reel] = [
         is_hype_clickbait=False,
         target_category=Category.DSA,
         difficulty=Difficulty.INTERMEDIATE,
-        learning_takeaway="Explains how hash maps maintain constant-time access under memory constraints."
+        learning_takeaway="Explains how hash maps maintain constant-time access under memory constraints.",
+        prerequisites=["Array Indexing", "Modulo Arithmetic"],
+        related_concepts=["Hash Functions", "Load Factors", "Robin Hood Hashing", "Consistent Hashing"],
+        learning_value=0.92
     ),
 
     # -------------------------------------------------------------
@@ -59,7 +72,10 @@ TECH_REELS_CATALOG: List[Reel] = [
         is_hype_clickbait=False,
         target_category=Category.HLD,
         difficulty=Difficulty.INTERMEDIATE,
-        learning_takeaway="Teaches actor-model concurrency and polyglot architecture in high-throughput real-world systems."
+        learning_takeaway="Teaches actor-model concurrency and polyglot architecture in high-throughput real-world systems.",
+        prerequisites=["WebSockets Basics", "Concurrency Models"],
+        related_concepts=["Actor Model", "Erlang BEAM", "Rust NIFs", "WebRTC Scalability"],
+        learning_value=0.96
     ),
     Reel(
         id="hld_02",
@@ -75,7 +91,17 @@ TECH_REELS_CATALOG: List[Reel] = [
         is_hype_clickbait=False,
         target_category=Category.HLD,
         difficulty=Difficulty.BEGINNER,
-        learning_takeaway="Builds mental model for resource pooling, socket overhead, and backpressure in backend design."
+        learning_takeaway="Builds mental model for resource pooling, socket overhead, and backpressure in backend design.",
+        prerequisites=["Database Basics", "TCP Handshakes"],
+        related_concepts=["HikariCP", "PgBouncer", "Connection Timeouts", "Socket Exhaustion"],
+        learning_value=0.94,
+        ladder_nodes=[
+            LearningLadderNode(1, "TCP Handshake Cost & Socket Saturation", Difficulty.BEGINNER, "15 mins", "None", "hld_02", "Why opening TCP sockets per query exhausts OS file descriptors."),
+            LearningLadderNode(2, "Connection Pool Warmup & Sizing Formulas", Difficulty.BEGINNER, "20 mins", "TCP Sockets", "hld_02", "Applying (CoreCount * 2) + EffectiveSpindleCount sizing."),
+            LearningLadderNode(3, "Backpressure & Queue Eviction Policies", Difficulty.INTERMEDIATE, "35 mins", "Pooling Sizing", "hld_02", "Preventing cascading timeouts under burst traffic."),
+            LearningLadderNode(4, "Distributed Proxy Pooling with PgBouncer", Difficulty.INTERMEDIATE, "45 mins", "Database Internals", "cloud_01", "Scaling pooled connections across Kubernetes pods."),
+            LearningLadderNode(5, "Sharded High-Availability Database Fabrics", Difficulty.ADVANCED, "60 mins", "Distributed Proxies", "hld_01", "Multi-region replication and split-brain consensus.")
+        ]
     ),
 
     # -------------------------------------------------------------
@@ -95,17 +121,27 @@ TECH_REELS_CATALOG: List[Reel] = [
         is_hype_clickbait=False,
         target_category=Category.JAVA,
         difficulty=Difficulty.INTERMEDIATE,
-        learning_takeaway="Transforms Java from a 'slow syntax language' into an appreciation of adaptive runtime optimization."
+        learning_takeaway="Transforms Java from a 'slow syntax language' into an appreciation of adaptive runtime optimization.",
+        prerequisites=["Java Basics", "Compiler Overview"],
+        related_concepts=["HotSpot C1/C2", "Method Inlining", "Escape Analysis", "GraalVM Ahead-of-Time"],
+        learning_value=0.93,
+        ladder_nodes=[
+            LearningLadderNode(1, "Java Source to Bytecode Verification (.class)", Difficulty.BEGINNER, "15 mins", "Java Syntax", "java_01", "Understanding how javac generates portable bytecode."),
+            LearningLadderNode(2, "Interpreter Mode & Execution Invocation Counters", Difficulty.BEGINNER, "20 mins", "Bytecode", "java_01", "How the JVM tracks method invocation frequency."),
+            LearningLadderNode(3, "Tiered JIT Compilation: Client C1 vs Server C2", Difficulty.INTERMEDIATE, "35 mins", "Interpreter", "java_01", "Deoptimizations, inlining, and dead-code elimination."),
+            LearningLadderNode(4, "Escape Analysis & Scalar Replacement", Difficulty.INTERMEDIATE, "45 mins", "C2 Compiler", "java_02", "Allocating objects directly on the stack instead of heap."),
+            LearningLadderNode(5, "Production Profiling with async-profiler & Flame Graphs", Difficulty.ADVANCED, "60 mins", "JIT Internals", "java_02", "Locating CPU safepoint pauses and CPU cache stalls.")
+        ]
     ),
     Reel(
         id="java_02",
         title="Java Memory Model & Garbage Collection: G1GC vs ZGC Visualized",
-        creator="DeepJava",
-        duration_seconds=58,
+        creator="ByteCodeMaster",
+        duration_seconds=62,
         primary_genre="Memory Management",
-        transcript="Stop-the-world GC pauses used to freeze enterprise servers for seconds. Modern Java uses generational ZGC with colored pointers and load barriers. Memory is split into regions, and compaction happens concurrently with application threads — keeping pause times under 1 millisecond regardless of terabyte heap size!",
-        visual_cues="Visual heap memory map showing Eden, Survivor, Tenured spaces and colored pointers shifting during concurrent mark-and-sweep.",
-        tags=["java", "garbage-collection", "memory-management", "jvm", "performance"],
+        transcript="Why do enterprise Java apps stutter during peak traffic? Stop-the-world GC pauses! G1GC divides the heap into regional blocks. Modern ZGC uses colored pointers and load barriers to compact multi-terabyte heaps concurrently with application threads, keeping pause times under 1 millisecond!",
+        visual_cues="Heap visualizer showing Eden, Survivor, Tenured regions, with animated colored pointer compaction.",
+        tags=["java", "garbage-collection", "memory-management", "zgc", "performance-tuning"],
         is_educational=True,
         signal_to_noise_score=0.91,
         is_hype_clickbait=False,
@@ -115,33 +151,43 @@ TECH_REELS_CATALOG: List[Reel] = [
     ),
 
     # -------------------------------------------------------------
-    # AI & Machine Learning Foundations
+    # AI & Machine Learning Systems
     # -------------------------------------------------------------
     Reel(
         id="ai_01",
         title="LLM Quantization Demystified: How 4-bit GGUF Fits an 8B Model in 4GB RAM",
-        creator="EdgeAIInsights",
-        duration_seconds=62,
-        primary_genre="AI Systems & Optimization",
-        transcript="How can an 8-Billion parameter AI model run smoothly on a MacBook or Raspberry Pi? Normally, each weight is a 16-bit float taking 16GB VRAM. With 4-bit quantization (AWQ/GGUF), we map 16 floating-point values into 4-bit integers with a scaling factor. You lose less than 1% perplexity while slashing memory by 75%!",
-        visual_cues="Matrix weights shrinking from 16-bit binary representation into compressed 4-bit integer bins with live inference speed comparison.",
-        tags=["ai", "llm", "quantization", "edge-computing", "machine-learning", "hardware-acceleration"],
+        creator="EdgeAILab",
+        duration_seconds=57,
+        primary_genre="AI Systems & Quantization",
+        transcript="Normally, an 8 billion parameter model stored in 16-bit floats needs 16 GB of VRAM. With 4-bit quantization, we map continuous float weights into discrete 16 integer bins with scaling factors. Memory drops by 75% while maintaining 99% accuracy! That is how you run Llama 3 on your phone or $50 SBC.",
+        visual_cues="Quantization grid showing 16-bit floating point spectrum compressing into 4-bit integer buckets without quality degradation.",
+        tags=["ai", "llm", "quantization", "gguf", "edge-computing", "machine-learning"],
         is_educational=True,
         signal_to_noise_score=0.95,
         is_hype_clickbait=False,
         target_category=Category.AI,
         difficulty=Difficulty.INTERMEDIATE,
-        learning_takeaway="Explains the numerical precision and systems engineering making local AI accessible."
+        learning_takeaway="Explains the numerical precision and systems engineering making local AI accessible.",
+        prerequisites=["Floating Point Numbers", "Matrix Multiplication"],
+        related_concepts=["AWQ Quantization", "llama.cpp", "ARM NEON SIMD", "Perplexity Benchmarks"],
+        learning_value=0.95,
+        ladder_nodes=[
+            LearningLadderNode(1, "Floating Point FP32/FP16 Memory Footprints", Difficulty.BEGINNER, "15 mins", "Binary Math", "ai_01", "Calculating parameter storage requirements."),
+            LearningLadderNode(2, "Linear Quantization Scales & Zero Points", Difficulty.BEGINNER, "25 mins", "FP16 Math", "ai_01", "Mapping floating ranges into integer buckets."),
+            LearningLadderNode(3, "GGUF Format & Matrix Tensor Block Structures", Difficulty.INTERMEDIATE, "35 mins", "Quantization", "ai_01", "Zero-copy mmap loading into unified memory."),
+            LearningLadderNode(4, "Activation Quantization (AWQ) vs Weight-Only", Difficulty.INTERMEDIATE, "45 mins", "GGUF Tensors", "ai_02", "Protecting salient outlier weights from quantization noise."),
+            LearningLadderNode(5, "Local Edge Inference Acceleration with llama.cpp & vLLM", Difficulty.ADVANCED, "60 mins", "SIMD Kernels", "hw_01", "Kernel fusion and continuous batching.")
+        ]
     ),
     Reel(
         id="ai_02",
         title="Transformer Self-Attention Visualized: Query, Key, Value in 60 Seconds",
-        creator="MLVisualized",
-        duration_seconds=59,
-        primary_genre="Deep Learning Visualizer",
-        transcript="How does ChatGPT know that 'it' in 'The animal didn't cross the street because it was tired' refers to the animal? Self-attention! Every word generates a Query, Key, and Value vector. Multiplying Query by Key yields attention weights — creating a soft lookup table that dynamically links context across the sentence.",
-        visual_cues="Attention matrix heatmap showing tokens interacting and vector dot products lighting up between 'it' and 'animal'.",
-        tags=["ai", "transformers", "attention-mechanism", "deep-learning", "nlp"],
+        creator="NeuralVisuals",
+        duration_seconds=60,
+        primary_genre="Deep Learning Foundations",
+        transcript="How does ChatGPT know 'bank' in 'river bank' is not a financial building? Self-Attention! Every word generates a Query, Key, and Value vector. We take the dot product of Query and Key to get an attention heatmap score, then multiply by Values to dynamically blend contextual meaning across sentences.",
+        visual_cues="Interactive attention matrix glowing as words pass context vectors back and forth in real-time 3D animation.",
+        tags=["ai", "transformers", "attention-mechanism", "nlp", "deep-learning"],
         is_educational=True,
         signal_to_noise_score=0.97,
         is_hype_clickbait=False,
@@ -151,33 +197,36 @@ TECH_REELS_CATALOG: List[Reel] = [
     ),
 
     # -------------------------------------------------------------
-    # Hardware & Systems Engineering
+    # Hardware & Computer Architecture
     # -------------------------------------------------------------
     Reel(
         id="hw_01",
         title="Unified Memory vs PCIe VRAM: Why Apple Silicon GPUs Share System RAM with Zero Bus Latency",
-        creator="HardwareArchitect",
-        duration_seconds=63,
-        primary_genre="Computer Architecture",
-        transcript="Why can an M3 Max load 128GB AI models while a discrete RTX 4090 caps at 24GB VRAM? Traditional PCs have CPU RAM and GPU VRAM separated by a PCIe bus bottleneck. Apple Silicon uses unified system-on-chip memory: CPU, GPU, and Neural Engine access the exact same physical memory pool with 400 GB/s bandwidth without copying data across PCIe!",
-        visual_cues="Side-by-side motherboard comparison showing CPU-to-PCIe-to-GPU data pipeline vs unified SoC shared memory fabric.",
-        tags=["hardware", "computer-architecture", "gpu", "apple-silicon", "memory-bandwidth", "systems"],
+        creator="SiliconBreakdown",
+        duration_seconds=54,
+        primary_genre="Hardware Architecture",
+        transcript="Traditional PCs bottleneck CPU-to-GPU data transfers over PCIe buses at 32 GB/s. Apple Silicon puts CPU, GPU, and Neural Engine on a single SoC sharing up to 128 GB of unified memory at 400 GB/s with zero-copy memory transfers! This is why running large AI models locally is so fast without dedicated desktop GPUs.",
+        visual_cues="SoC die layout comparison: Discrete PCIe motherboard bus vs Apple M-Series unified memory fabric.",
+        tags=["hardware", "apple-silicon", "gpu", "computer-architecture", "memory-bandwidth"],
         is_educational=True,
         signal_to_noise_score=0.96,
         is_hype_clickbait=False,
         target_category=Category.HARDWARE,
         difficulty=Difficulty.INTERMEDIATE,
-        learning_takeaway="Explains modern SoC memory architecture and data transfer bottlenecks."
+        learning_takeaway="Explains modern SoC memory architecture and data transfer bottlenecks.",
+        prerequisites=["Computer Architecture Basics", "PCIe Bus Overview"],
+        related_concepts=["Unified Memory", "Zero-Copy", "Memory Bandwidth", "Thermal Throttling"],
+        learning_value=0.96
     ),
     Reel(
         id="hw_02",
-        title="Why CPU Cache Lines (L1/L2/L3) & Spatial Locality Make Arrays 10x Faster Than Linked Lists",
-        creator="SystemsUnderground",
-        duration_seconds=57,
-        primary_genre="Low-Level Performance",
-        transcript="On paper, inserting into a Linked List is O(1) and Array is O(N). So why are Arrays 10x faster in real benchmarks? CPU Cache Lines! When CPU reads memory, it fetches an entire 64-byte chunk into L1 cache. Array elements sit contiguously, causing 100% cache hits. Linked list nodes are scattered across RAM, triggering slow cache misses every hop!",
-        visual_cues="Animated CPU cache line fetching contiguous memory blocks vs jumping pointers across fragmented heap memory.",
-        tags=["hardware", "cpu-cache", "dsa", "c-plus-plus", "memory-locality", "performance"],
+        title="Why CPU Cache Lines (L1/L2/L3) Make Arrays 10x Faster Than Linked Lists",
+        creator="HardwareToCode",
+        duration_seconds=50,
+        primary_genre="Systems Performance",
+        transcript="Why do senior engineers prefer contiguous arrays over linked lists? CPU Cache Lines! The CPU doesn't read 1 byte from RAM; it fetches 64-byte cache lines into L1. Array elements sit adjacent in RAM, causing instant cache hits. Linked list nodes are scattered, triggering slow 200-cycle RAM stall misses on every pointer hop!",
+        visual_cues="Animation of CPU L1/L2/L3 cache blocks filling seamlessly with array blocks vs linked list cache misses stalling CPU pipeline.",
+        tags=["hardware", "cpu-cache", "performance", "systems-programming", "data-structures"],
         is_educational=True,
         signal_to_noise_score=0.96,
         is_hype_clickbait=False,
@@ -187,33 +236,43 @@ TECH_REELS_CATALOG: List[Reel] = [
     ),
 
     # -------------------------------------------------------------
-    # Cybersecurity
+    # Cybersecurity & Memory Safety
     # -------------------------------------------------------------
     Reel(
         id="sec_01",
-        title="Buffer Overflow in 60 Seconds: How Memory Overwrite Hijacks the Instruction Pointer",
-        creator="SecurityExploits",
-        duration_seconds=59,
-        primary_genre="Exploit Analysis",
-        transcript="How does a hacker take over a server just by sending a long string? Look at the stack frame: local variables sit right below the saved Return Address (EIP). If C function uses gets() without bounds checking, extra bytes overflow the buffer, overwrite EIP with shellcode address, and execute malicious commands!",
-        visual_cues="Stack memory layout showing buffer filling up, spilling over into the return address pointer, and redirection to shellcode payload.",
-        tags=["cybersecurity", "buffer-overflow", "memory-safety", "c", "ethical-hacking"],
+        title="Buffer Overflow in 60 Seconds: How Memory Overwrite Hijacks Instruction Pointer",
+        creator="SecByte",
+        duration_seconds=56,
+        primary_genre="Cybersecurity Exploit Breakdown",
+        transcript="How did hackers exploit the classic C strcpy vulnerability? On the call stack, local variables sit directly next to the saved Return Address pointer (EIP). If you pass 64 bytes into a 16-byte buffer without bounds checking, the excess bytes overwrite the return address, redirecting CPU execution to malicious shellcode!",
+        visual_cues="Animated memory stack diagram showing buffer filling up, overflowing into base pointer and return address.",
+        tags=["cybersecurity", "buffer-overflow", "memory-safety", "c-programming", "security"],
         is_educational=True,
         signal_to_noise_score=0.94,
         is_hype_clickbait=False,
         target_category=Category.CYBERSECURITY,
         difficulty=Difficulty.INTERMEDIATE,
-        learning_takeaway="Teaches foundational memory safety and why modern languages enforce bounds checking."
+        learning_takeaway="Teaches foundational memory safety and why modern languages enforce bounds checking.",
+        prerequisites=["C Pointers", "Stack Frames"],
+        related_concepts=["Instruction Pointer (EIP)", "ASLR", "Stack Canaries", "Rust Memory Safety"],
+        learning_value=0.94,
+        ladder_nodes=[
+            LearningLadderNode(1, "Call Stack Frame Memory Layout & EIP", Difficulty.BEGINNER, "15 mins", "Stack Basics", "sec_01", "Understanding how local buffers and return addresses coexist."),
+            LearningLadderNode(2, "Unchecked Bounds & Memory Corruptions", Difficulty.BEGINNER, "20 mins", "C Pointers", "sec_01", "Analyzing strcpy and gets vulnerability vectors."),
+            LearningLadderNode(3, "OS Protections: ASLR & Stack Canaries", Difficulty.INTERMEDIATE, "35 mins", "Exploit Mechanics", "sec_01", "How compilers and kernels detect stack tampering."),
+            LearningLadderNode(4, "Non-Executable Stacks (DEP/NX) & Return-Oriented Programming (ROP)", Difficulty.INTERMEDIATE, "45 mins", "ASLR", "sec_01", "Chaining gadget pointers to bypass NX."),
+            LearningLadderNode(5, "Compile-Time Memory Safety in Rust & Modern Systems", Difficulty.ADVANCED, "60 mins", "ROP", "hld_01", "Borrow checker, lifetimes, and zero-cost safety.")
+        ]
     ),
     Reel(
         id="sec_02",
         title="OAuth2 & JWT Signatures: How Token-Based Auth Prevents Session Hijacking",
-        creator="AuthSec",
-        duration_seconds=54,
+        creator="WebSecurityDev",
+        duration_seconds=53,
         primary_genre="Web Security",
-        transcript="When you click 'Sign in with Google', your password never touches the app. Instead, Google hands the client a signed JSON Web Token (JWT). The backend verifies the cryptographic HMAC signature using a public key without querying a database. If an attacker tampers with the payload, the signature hash breaks instantly!",
-        visual_cues="Three-part JWT (Header, Payload, Signature) color-coded and decrypted live, demonstrating signature verification math.",
-        tags=["cybersecurity", "oauth2", "jwt", "web-security", "authentication", "api"],
+        transcript="When you log in with Google, how does your backend know the request is legit without calling Google on every click? A JSON Web Token! The header, payload, and cryptographic HMAC signature. If a hacker alters the user_id in the payload, the signature check fails immediately!",
+        visual_cues="Interactive token splitting into Header, Payload, Signature with visual cryptographic verification lock.",
+        tags=["cybersecurity", "oauth2", "jwt", "auth", "web-security", "cryptography"],
         is_educational=True,
         signal_to_noise_score=0.92,
         is_hype_clickbait=False,
@@ -228,12 +287,12 @@ TECH_REELS_CATALOG: List[Reel] = [
     Reel(
         id="cloud_01",
         title="Kubernetes Pod Lifecycle: From Init Containers to Graceful SIGTERM",
-        creator="CloudCraft",
-        duration_seconds=56,
-        primary_genre="Cloud Infrastructure",
-        transcript="What happens when Kubernetes deploys a new version of your app with zero downtime? Kubelet schedules the pod, runs Init Containers to check database readiness, starts the main container, and evaluates Readiness Probes before routing traffic. When scaling down, it sends SIGTERM, allowing in-flight requests 30s to finish!",
-        visual_cues="Animated Kubernetes cluster nodes with pods starting, health probes flashing green, and ingress traffic switching smoothly.",
-        tags=["cloud", "kubernetes", "devops", "containers", "backend-infrastructure"],
+        creator="CloudNativeOps",
+        duration_seconds=58,
+        primary_genre="Cloud & DevOps",
+        transcript="What actually happens when Kubernetes deploys your new container image? Kubelet downloads the image, starts Init Containers to run database migrations, checks Readiness Probes before routing live user traffic, and when deploying a new version, sends SIGTERM with a 30-second grace period to drain active HTTP requests without dropping a single packet!",
+        visual_cues="Kubernetes cluster animation showing rolling pod replacement, readiness probe traffic gates, and graceful connection drains.",
+        tags=["cloud", "kubernetes", "devops", "docker", "microservices", "reliability"],
         is_educational=True,
         signal_to_noise_score=0.91,
         is_hype_clickbait=False,
@@ -247,28 +306,28 @@ TECH_REELS_CATALOG: List[Reel] = [
     # -------------------------------------------------------------
     Reel(
         id="career_01",
-        title="Beyond LeetCode: How to Showcase Real Distributed Systems & Production Craft on GitHub",
-        creator="TechLeadMentor",
-        duration_seconds=61,
-        primary_genre="Career Strategy & Portfolio",
-        transcript="Every student has a To-Do app or cloned LeetCode solutions on GitHub. Hiring managers skip them. What gets you hired is building a small project that handles real engineering problems: rate limiting with Redis token buckets, Dockerized CI/CD pipeline, structured logging, and integration tests. Show you write production-grade code!",
-        visual_cues="Screen recording comparing a generic calculator repo vs a clean, well-architected API repo with docs, CI badges, and load test graphs.",
-        tags=["career", "software-engineering", "portfolio", "github", "junior-dev", "interview-prep"],
+        title="Beyond LeetCode: How to Showcase Real Distributed Systems on GitHub",
+        creator="SeniorArchitect",
+        duration_seconds=59,
+        primary_genre="Career Advice",
+        transcript="Stop uploading 500 LeetCode solutions to GitHub. Hiring managers skim past them. What actually gets interviews? A real production project: a rate-limited REST API with Redis, structured logging with Prometheus metrics, Docker compose setup, and GitHub Actions CI/CD pipeline with integration tests. That proves you write production code!",
+        visual_cues="Side-by-side comparison of generic LeetCode repo vs production-grade system repo with architecture diagrams, CI badge, and benchmarks.",
+        tags=["career", "github", "portfolio", "interview-prep", "software-craftsmanship"],
         is_educational=True,
         signal_to_noise_score=0.95,
         is_hype_clickbait=False,
         target_category=Category.CAREER,
         difficulty=Difficulty.BEGINNER,
-        learning_takeaway="Provides actionable guidance on transitioning from theoretical student to employable software craftsman."
+        learning_takeaway="Actionable guidance on transitioning from theoretical student to employable software craftsman."
     ),
     Reel(
         id="career_02",
         title="Engineering Craft: Why Clean Code & Refactoring Save Deadlines Before Production Outages",
-        creator="PragmaticDev",
+        creator="CraftsmanDev",
         duration_seconds=55,
-        primary_genre="Software Craftsmanship",
-        transcript="Junior devs think fast code means typing fast. Senior devs know fast delivery comes from maintainable code. When functions are 300 lines with 5 nested if-statements, fixing one bug creates three more. Extract pure helper functions, use descriptive domain naming, and write unit tests before touching legacy code!",
-        visual_cues="Refactoring demo showing complex messy spaghetti code transforming into clean, testable modular functions.",
+        primary_genre="Software Engineering Practices",
+        transcript="Junior developers rush to write code. Senior developers take time to refactor. Why? Because 80% of software costs happen in maintenance! By extracting helper functions, naming domain concepts clearly, and writing regression tests, you prevent the high-severity production latency outages that wake engineers at 3 AM.",
+        visual_cues="Refactoring demo transforming a 200-line messy function into modular, self-documenting clean code with green unit test suites.",
         tags=["career", "clean-code", "refactoring", "software-engineering", "best-practices"],
         is_educational=True,
         signal_to_noise_score=0.93,
@@ -279,58 +338,24 @@ TECH_REELS_CATALOG: List[Reel] = [
     ),
 
     # -------------------------------------------------------------
-    # Other / Graphics & Low-Level Systems
+    # Other / Graphics & Spatial Computing
     # -------------------------------------------------------------
     Reel(
         id="other_01",
         title="3D Graphics & Spatial Partitioning (BVH): How Ray Tracing Calculates 60 FPS",
-        creator="GameDevMath",
-        duration_seconds=65,
-        primary_genre="Graphics & Math",
-        transcript="How does a game engine cast millions of light rays without testing every triangle? Bounding Volume Hierarchies (BVH)! The 3D scene is organized into a recursive tree of bounding boxes. A ray only tests geometry inside boxes it intersects — cutting ray-tracing time from O(N) to O(log N) for billions of polygons in real time!",
-        visual_cues="3D wireframe mesh displaying nested bounding boxes (AABBs) being culled as camera rays traverse the scene.",
-        tags=["other", "graphics-programming", "game-dev", "ray-tracing", "dsa", "bvh-tree"],
+        creator="GraphicsLab",
+        duration_seconds=61,
+        primary_genre="Computer Graphics Foundations",
+        transcript="If a game scene has 5 million triangles, testing every ray against every triangle would require 10 billion checks per frame — your computer would freeze! Instead, Bounding Volume Hierarchies wrap geometry into hierarchical boxes. Rays test parent boxes first and skip 99.9% of geometry, cutting calculations from O(N) to O(log N)!",
+        visual_cues="3D ray tracing camera shooting rays through hierarchical bounding boxes, culling millions of off-screen triangles instantly.",
+        tags=["computer-graphics", "ray-tracing", "bvh", "algorithms", "game-dev", "spatial-partitioning"],
         is_educational=True,
         signal_to_noise_score=0.95,
         is_hype_clickbait=False,
         target_category=Category.OTHER,
         difficulty=Difficulty.INTERMEDIATE,
         learning_takeaway="Connects gaming excitement to spatial data structures and graphics pipeline math."
-    ),
-
-    # -------------------------------------------------------------
-    # NEGATIVE SAMPLES / HYPE TRAPS (To demonstrate active filtering)
-    # -------------------------------------------------------------
-    Reel(
-        id="trap_hype_01",
-        title="10 AI Tools That Will Get You a Job in 5 Minutes (Zero Coding Required!)",
-        creator="HypeGuru",
-        duration_seconds=45,
-        primary_genre="Clickbait Hype",
-        transcript="Stop learning to code! Use these 10 AI tools to make six figures right now! Number 1 is an AI resume rewriter...",
-        visual_cues="Flashing dollar signs, robot emojis, quick cuts of websites.",
-        tags=["ai", "career", "hustle", "tools", "get-rich"],
-        is_educational=False,
-        signal_to_noise_score=0.10,
-        is_hype_clickbait=True,
-        target_category=Category.AI,
-        difficulty=Difficulty.BEGINNER,
-        learning_takeaway="None - superficial listicle."
-    ),
-    Reel(
-        id="trap_meme_01",
-        title="Another Java Semicolon Joke: Why Python Devs Laugh at Java Devs",
-        creator="MemeFactory",
-        duration_seconds=30,
-        primary_genre="Shallow Meme",
-        transcript="Haha look at Java with public static void main and semicolons! Python is just print('hello') haha!",
-        visual_cues="Laughing sound effects and looping meme gif.",
-        tags=["java", "python", "meme", "jokes"],
-        is_educational=False,
-        signal_to_noise_score=0.15,
-        is_hype_clickbait=False,
-        target_category=Category.JAVA,
-        difficulty=Difficulty.BEGINNER,
-        learning_takeaway="None - repetitive syntax meme."
     )
 ]
+
+CATALOG_BY_ID: Dict[str, Reel] = {r.id: r for r in TECH_REELS_CATALOG}

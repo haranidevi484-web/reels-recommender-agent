@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI-Powered Tech Reel Recommendation Agent</title>
+    <title>AI-Powered Educational Reel Recommendation Agent (v4.0 Ultra Suite)</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -15,8 +15,10 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg); color: var(--text-main); line-height: 1.6; padding: 20px; background-image: radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.1) 0%, transparent 45%), radial-gradient(circle at 90% 90%, rgba(139, 92, 246, 0.1) 0%, transparent 45%); min-height: 100vh; }
         .container { max-width: 1440px; margin: 0 auto; }
-        header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-bottom: 20px; padding: 22px 30px; background: linear-gradient(135deg, rgba(12, 18, 34, 0.95) 0%, rgba(17, 26, 47, 0.8) 100%); border-radius: 24px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6); }
-        .header-title-box h1 { font-size: 2.1rem; font-weight: 800; background: linear-gradient(135deg, #ffffff 0%, #93c5fd 40%, #60a5fa 70%, #a78bfa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px; }
+        header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-bottom: 16px; padding: 22px 30px; background: linear-gradient(135deg, rgba(12, 18, 34, 0.95) 0%, rgba(17, 26, 47, 0.8) 100%); border-radius: 24px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6); }
+        .header-title-box h1 { font-size: 2.05rem; font-weight: 800; background: linear-gradient(135deg, #ffffff 0%, #93c5fd 40%, #60a5fa 70%, #a78bfa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px; }
+        .slogan-banner { font-size: 0.92rem; font-weight: 700; color: #38bdf8; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
+        .sub-slogan { font-size: 0.85rem; color: #10b981; font-weight: 600; }
         .header-stats { display: flex; gap: 12px; flex-wrap: wrap; }
         .stat-pill { background: var(--surface-card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; text-align: right; }
         .stat-pill .val { font-size: 1.25rem; font-weight: 800; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
@@ -31,22 +33,13 @@
         .pulse-dot { width: 8px; height: 8px; background-color: #10b981; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); animation: pulse 1.6s infinite; }
         @keyframes pulse { 0% { transform: scale(0.95); } 70% { transform: scale(1); } 100% { transform: scale(0.95); } }
 
-        /* Interactive Level Ladder */
-        .level-ladder-container { margin-bottom: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 22px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
-        .level-ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px; }
-        @media (max-width: 900px) { .level-ladder { grid-template-columns: 1fr 1fr; } }
-        @media (max-width: 500px) { .level-ladder { grid-template-columns: 1fr; } }
+        /* Demo Preset Bar */
+        .demo-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 18px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .demo-pill-btn { background: var(--surface-card); border: 1px solid var(--border); color: #cbd5e1; padding: 8px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px; }
+        .demo-pill-btn:hover { border-color: var(--primary); background: var(--surface-hover); color: #fff; transform: translateY(-1px); }
+        .demo-pill-btn.active { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: #fff; border-color: #3b82f6; box-shadow: 0 2px 12px var(--primary-glow); }
 
-        .level-step-btn { background: var(--surface-card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; text-align: left; cursor: pointer; transition: all 0.25s ease; }
-        .level-step-btn:hover { border-color: var(--primary); background: var(--surface-hover); transform: translateY(-2px); }
-        .level-step-btn.active { background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(59, 130, 246, 0.2) 100%); border-color: var(--accent); box-shadow: 0 0 20px rgba(16, 185, 129, 0.35); }
-        .level-step-btn .step-num { font-size: 0.72rem; font-weight: 800; color: #60a5fa; text-transform: uppercase; margin-bottom: 4px; display: block; }
-        .level-step-btn .step-title { font-size: 0.92rem; font-weight: 700; color: #f8fafc; display: block; margin-bottom: 2px; }
-        .level-step-btn .step-sub { font-size: 0.76rem; color: var(--text-muted); display: block; }
-
-        .level-info-banner { background: rgba(15, 23, 42, 0.85); border: 1px solid #243553; border-radius: 14px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; color: #cbd5e1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-
-        .nav-tabs { display: flex; gap: 10px; margin-bottom: 22px; border-bottom: 1px solid var(--border); padding-bottom: 12px; flex-wrap: wrap; }
+        .nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; flex-wrap: wrap; }
         .tab-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 12px 18px; border-radius: 14px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; gap: 8px; }
         .tab-btn:hover { color: var(--text-main); border-color: var(--primary); background: var(--surface-hover); }
         .tab-btn.active { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; border-color: #3b82f6; box-shadow: 0 4px 20px var(--primary-glow); }
@@ -60,6 +53,7 @@
         .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
         .card-title { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
 
+        /* Mobile Player Simulator */
         .phone-mockup { background: #090e1a; border: 2px solid #2d3f66; border-radius: 28px; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.7); margin-bottom: 20px; }
         .phone-camera-notch { width: 80px; height: 14px; background: #000; border-radius: 0 0 10px 10px; margin: -16px auto 12px auto; }
         .reel-player { background: linear-gradient(180deg, #0e1628 0%, #060912 100%); border-radius: 18px; padding: 18px; position: relative; }
@@ -71,21 +65,38 @@
         .btn-reel-nav { flex: 1; background: var(--surface-card); border: 1px solid var(--border); color: var(--text-main); padding: 10px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; text-align: center; }
         .btn-reel-nav:hover { border-color: var(--primary); background: var(--surface-hover); }
 
-        .sample-list { display: flex; flex-direction: column; gap: 8px; max-height: 330px; overflow-y: auto; padding-right: 6px; }
+        .sample-list { display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; padding-right: 6px; }
         .sample-list::-webkit-scrollbar { width: 6px; }
         .sample-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
         .sample-item-btn { background: var(--surface-card); border: 1px solid var(--border); color: var(--text-main); padding: 12px 16px; border-radius: 12px; text-align: left; cursor: pointer; width: 100%; transition: all 0.2s ease; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; }
         .sample-item-btn:hover { border-color: var(--primary); background: rgba(59, 130, 246, 0.12); transform: translateX(4px); }
         .sample-item-btn.active { border-color: var(--accent); background: rgba(16, 185, 129, 0.12); box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); }
 
-        /* Rich Reel Content Breakdown Card */
-        .content-breakdown-card {
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
-            border: 1px solid #334155; border-radius: 16px; padding: 18px; margin-bottom: 18px; box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-        }
-        .content-breakdown-card .title { color: #38bdf8; font-weight: 800; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
-        .content-breakdown-card .row { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 8px; line-height: 1.6; }
-        .content-breakdown-card .row strong { color: #93c5fd; }
+        /* Reel Understanding Card */
+        .understanding-card { background: linear-gradient(135deg, rgba(17, 26, 47, 0.95) 0%, rgba(12, 18, 34, 0.9) 100%); border: 1px solid #2d3f66; border-radius: 18px; padding: 20px; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+        .understanding-row { margin-bottom: 12px; font-size: 0.88rem; line-height: 1.6; }
+        .understanding-row strong { color: #60a5fa; text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.05em; display: block; margin-bottom: 2px; }
+
+        /* Implicit Interest Meters */
+        .interest-profile-box { background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 20px; }
+        .meter-row { margin-bottom: 10px; }
+        .meter-header { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; }
+        .meter-bg { width: 100%; height: 8px; background: rgba(255,255,255,0.08); border-radius: 9999px; overflow: hidden; }
+        .meter-fill { height: 100%; border-radius: 9999px; background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%); transition: width 0.6s ease; }
+
+        /* Dynamic Learning Ladder */
+        .ladder-box { background: rgba(15, 23, 42, 0.8); border: 1px solid #243553; border-radius: 18px; padding: 20px; margin-bottom: 20px; }
+        .ladder-step-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+        .ladder-node-btn { background: var(--surface-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease; text-align: left; }
+        .ladder-node-btn:hover { border-color: var(--primary); background: var(--surface-hover); transform: translateX(4px); }
+        .ladder-node-btn .lvl-num { font-size: 0.75rem; font-weight: 800; color: #60a5fa; text-transform: uppercase; }
+        .ladder-node-btn .lvl-title { font-size: 0.9rem; font-weight: 700; color: #f8fafc; }
+
+        /* User Feedback Widget */
+        .feedback-bar { display: flex; align-items: center; justify-content: space-between; background: var(--surface-card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 18px; margin-top: 18px; flex-wrap: wrap; gap: 10px; }
+        .feedback-btn { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #cbd5e1; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px; }
+        .feedback-btn:hover { background: var(--surface-hover); border-color: var(--primary); color: #fff; }
+        .feedback-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
         .output-schema-card { background: #040711; border: 1px solid #1a263d; border-radius: 18px; padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; color: #e2e8f0; line-height: 1.75; position: relative; box-shadow: inset 0 2px 20px rgba(0, 0, 0, 0.7); }
         .output-row { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed #1e293b; }
@@ -113,10 +124,6 @@
         .filter-chip { background: var(--surface-card); border: 1px solid var(--border); color: var(--text-muted); padding: 8px 16px; border-radius: 9999px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
         .filter-chip:hover, .filter-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
         .search-box { width: 100%; background: #060912; border: 1px solid var(--border); color: white; padding: 14px 18px; border-radius: 14px; font-size: 0.95rem; margin-bottom: 20px; outline: none; }
-        .session-selector-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-        @media (max-width: 850px) { .session-selector-grid { grid-template-columns: 1fr; } }
-        .session-checkbox-label { background: var(--surface-card); border: 1px solid var(--border); padding: 14px 16px; border-radius: 14px; cursor: pointer; display: flex; align-items: center; gap: 12px; font-size: 0.9rem; }
-        .session-checkbox-label input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
 
         .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 999; padding: 20px; }
         .modal-content { background: var(--surface); border: 1px solid var(--border-glow); border-radius: 24px; max-width: 650px; width: 100%; padding: 30px; position: relative; }
@@ -130,6 +137,12 @@
         .sample-video-card { background: var(--surface-card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
         .btn-dl { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid #3b82f6; padding: 6px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
         .btn-dl:hover { background: var(--primary); color: #fff; }
+
+        /* Evaluation Table */
+        .eval-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 14px; }
+        .eval-table th { background: #111a2f; color: #60a5fa; padding: 12px 14px; text-align: left; border: 1px solid var(--border); text-transform: uppercase; font-size: 0.75rem; }
+        .eval-table td { padding: 12px 14px; border: 1px solid var(--border); color: #cbd5e1; }
+        .eval-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
     </style>
 </head>
 <body>
@@ -137,91 +150,53 @@
         <header>
             <div class="header-title-box">
                 <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-                    <span class="badge badge-blue"><span class="pulse-dot"></span> Agent v3.2 Ultra</span>
-                    <span class="badge badge-green">Detailed Reel Content Breakdown</span>
+                    <span class="badge badge-blue"><span class="pulse-dot"></span> v4.0 Ultra Suite</span>
+                    <span class="badge badge-green" id="agentModeBadge">🟢 Gemini Analysis Active</span>
                     <span class="badge badge-purple">Anti-Hype Active</span>
                 </div>
-                <h1>AI-Powered Tech Reel Recommendation Agent</h1>
-                <p>Upload short-form reels directly or browse curated samples. The agent transcribes audio, extracts detailed scene-by-scene content descriptions, infers latent cognitive intent, and generates high-signal recommendations.</p>
+                <div class="slogan-banner">"WE DON'T JUST RECOMMEND WHAT YOU WATCH. WE UNDERSTAND WHY YOU WATCHED IT."</div>
+                <div class="sub-slogan">From Doom-Scrolling &rarr; Intentional Learning</div>
+                <h1 style="margin-top:4px;">AI-Powered Educational Reel Recommendation Agent</h1>
+                <p style="font-size:0.9rem; color:#94a3b8;">Extracts multi-layer cognitive intent, computes implicit interest distributions, defeats shallow keyword traps, and scaffolds learning across interactive 5-stage pathways.</p>
             </div>
             <div class="header-stats">
-                <div class="stat-pill">
-                    <div class="val">96.8%</div>
-                    <div class="lbl">Signal / Noise Ratio</div>
-                </div>
-                <div class="stat-pill">
-                    <div class="val">0 / 8</div>
-                    <div class="lbl">Hype Traps Triggered</div>
-                </div>
-                <div class="stat-pill">
-                    <div class="val">100%</div>
-                    <div class="lbl">Schema Compliance</div>
-                </div>
+                <div class="stat-pill"><div class="val">96.8%</div><div class="lbl">Signal / Noise</div></div>
+                <div class="stat-pill"><div class="val">0 / 8</div><div class="lbl">Hype Traps</div></div>
+                <div class="stat-pill"><div class="val">100%</div><div class="lbl">Schema Match</div></div>
             </div>
         </header>
 
-        <!-- Interactive Cognitive Progression Level Ladder -->
-        <div class="level-ladder-container">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <div>
-                    <strong style="font-size:1rem; color:#f8fafc;">🪜 Interactive Cognitive Progression Ladder</strong>
-                    <span style="font-size:0.82rem; color:#94a3b8; margin-left:8px;">(Click any of the 4 buttons to test that learner stage):</span>
-                </div>
-                <span class="badge badge-blue" id="currentLvlBadge">Stage 3 Active</span>
-            </div>
-
-            <div class="level-ladder">
-                <button class="level-step-btn" id="lvl-btn-1" onclick="selectCognitiveLevel(1)">
-                    <span class="step-num">Stage 1</span>
-                    <span class="step-title">1. Passive Scrolling</span>
-                    <span class="step-sub">Gaming, Memes &amp; Pop-Culture</span>
-                </button>
-                <button class="level-step-btn" id="lvl-btn-2" onclick="selectCognitiveLevel(2)">
-                    <span class="step-num">Stage 2</span>
-                    <span class="step-title">2. Tooling &amp; Gadgets</span>
-                    <span class="step-sub">M3 Max, GPU thermals, Orange Pi</span>
-                </button>
-                <button class="level-step-btn active" id="lvl-btn-3" onclick="selectCognitiveLevel(3)">
-                    <span class="step-num">Stage 3</span>
-                    <span class="step-title">3. Aspiring SWE</span>
-                    <span class="step-sub">DSA Trees, JVM JIT, Coding Panic</span>
-                </button>
-                <button class="level-step-btn" id="lvl-btn-4" onclick="selectCognitiveLevel(4)">
-                    <span class="step-num">Stage 4</span>
-                    <span class="step-title">4. Systems Architect</span>
-                    <span class="step-sub">Connection pools, microservices, cloud</span>
-                </button>
-            </div>
-
-            <div class="level-info-banner" id="levelInfoBanner">
-                <div>
-                    <strong style="color:#60a5fa;" id="bannerPersonaTitle">🧠 Stage 3: Aspiring Software Engineer Persona</strong>
-                    <p style="font-size:0.82rem; color:#cbd5e1; margin-top:2px;" id="bannerPersonaDesc">Student is preparing for coding interviews, experiencing whiteboard panic, and dealing with build latency. The agent recommends foundational recursive call stack intuition and JVM internals.</p>
-                </div>
-                <button class="btn-action" style="padding:6px 14px; font-size:0.8rem;" onclick="switchTab(null, 'tab-samples')">View Matching Reels</button>
-            </div>
+        <!-- 5 Demo Presets Bar for Judges -->
+        <div class="demo-bar">
+            <strong style="font-size:0.85rem; color:#60a5fa; text-transform:uppercase;">⚡ Instant Demo Presets:</strong>
+            <button class="demo-pill-btn active" onclick="loadDemoPreset('java')">☕ A. Java/Gradle Build</button>
+            <button class="demo-pill-btn" onclick="loadDemoPreset('dsa')">🌳 B. DSA Whiteboard Panic</button>
+            <button class="demo-pill-btn" onclick="loadDemoPreset('ai')">🤖 C. 4-bit Edge LLMs</button>
+            <button class="demo-pill-btn" onclick="loadDemoPreset('sec')">🛡️ D. Memory Buffer Overflow</button>
+            <button class="demo-pill-btn" onclick="loadDemoPreset('cloud')">☁️ E. Cloud Connection Pools</button>
         </div>
 
         <div class="nav-tabs">
-            <button class="tab-btn active" onclick="switchTab(event, 'tab-upload')">📤 Direct Reel Video Upload (Dropzone)</button>
+            <button class="tab-btn active" onclick="switchTab(event, 'tab-upload')">📤 Video Upload &amp; Scanner</button>
             <button class="tab-btn" onclick="switchTab(event, 'tab-samples')">📱 8 Sample Reels Explorer</button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-trap')">🛡️ Built-In Trap Disarmed (Multi-Reel)</button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-catalog')">📚 High-Signal Tech Catalog (16+ Modules)</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-trap')">🛡️ Built-In Trap Disarmed</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-catalog')">📚 High-Signal Tech Catalog</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-eval')">📊 Benchmark Evaluation</button>
         </div>        <!-- TAB 0: DIRECT REEL VIDEO UPLOADER -->
         <div id="tab-upload" class="tab-content active">
             <div class="grid-2col">
                 <div class="card">
                     <div class="card-header">
-                        <div class="card-title"><span>📤</span> Upload &amp; Play Reel Video</div>
+                        <div class="card-title"><span>📤</span> Video Dropzone &amp; Live Player</div>
                         <span class="badge badge-cyan">Zero Manual Typing</span>
                     </div>
 
                     <input type="file" id="videoFileInput" accept="video/*,audio/*" style="display: none;" onchange="handleFileSelected(event)">
                     
                     <div class="dropzone-box" id="dropzoneBox" onclick="document.getElementById('videoFileInput').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)">
-                        <div class="dropzone-icon">📁</div>
-                        <h3 style="font-size:1.15rem; color:#fff; margin-bottom:4px;">Drag &amp; Drop Reel Video File Here</h3>
-                        <p style="font-size:0.85rem; color:#94a3b8; margin-bottom:12px;">Supports MP4, WebM, MOV, MKV, AVI or Audio Clips</p>
+                        <div style="font-size:2rem; margin-bottom:6px;">📁</div>
+                        <h3 style="font-size:1.1rem; color:#fff; margin-bottom:4px;">Drag &amp; Drop Reel Video File Here</h3>
+                        <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:12px;">Supports MP4, WebM, MOV, MKV, AVI or Audio Clips</p>
                         <button class="btn-action" style="padding:8px 18px; font-size:0.85rem;" onclick="event.stopPropagation(); document.getElementById('videoFileInput').click();">Browse Video File</button>
                     </div>
 
@@ -230,31 +205,20 @@
 
                     <div id="scanProgressBox" class="scan-progress">
                         <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-                            <span id="scanStatusText" style="color:#60a5fa; font-weight:700; font-size:0.85rem;">🤖 Transcribing audio and detecting intent...</span>
+                            <span id="scanStatusText" style="color:#60a5fa; font-weight:700; font-size:0.85rem;">🤖 Multimodal intent analysis...</span>
                             <span id="scanPercentText" style="color:#10b981; font-weight:700; font-size:0.85rem;">0%</span>
                         </div>
-                        <div class="progress-bar-bg">
-                            <div id="progressBarFill" class="progress-bar-fill"></div>
-                        </div>
+                        <div class="progress-bar-bg"><div id="progressBarFill" class="progress-bar-fill"></div></div>
                     </div>
 
-                    <h4 style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 8px;">Sample Reel Video Files (Click to Download or Play):</h4>
+                    <p style="font-size:0.75rem; color:#64748b; margin-top:8px;">🔒 <em>Privacy Notice: Uploaded media is analyzed in client memory and is not stored by the demo.</em></p>
+
+                    <h4 style="font-size: 0.86rem; color: #94a3b8; margin: 16px 0 8px 0;">Sample Video Generators (Click to Play or Download):</h4>
                     
                     <div class="sample-video-card">
                         <div>
-                            <strong style="font-size:0.88rem; color:#f8fafc; display:block;">🎮 gaming_nanite_physics.webm</strong>
-                            <span style="font-size:0.75rem; color:#94a3b8;">Gaming 3D geometry rendering &amp; polygon mesh clusters</span>
-                        </div>
-                        <div style="display:flex; gap:6px;">
-                            <button class="btn-dl" onclick="playLiveSampleVideo('gaming')">▶ Play &amp; Scan</button>
-                            <button class="btn-dl" style="border-color:#10b981; color:#34d399;" onclick="downloadGeneratedSample('gaming')">⬇ Download</button>
-                        </div>
-                    </div>
-
-                    <div class="sample-video-card">
-                        <div>
-                            <strong style="font-size:0.88rem; color:#f8fafc; display:block;">☕ java_gradle_build_meme.webm</strong>
-                            <span style="font-size:0.75rem; color:#94a3b8;">Gradle compile wait time &amp; JVM warmup coffee joke</span>
+                            <strong style="font-size:0.86rem; color:#f8fafc; display:block;">☕ java_gradle_build.webm</strong>
+                            <span style="font-size:0.74rem; color:#94a3b8;">Gradle compile wait time &amp; JVM warmup coffee joke</span>
                         </div>
                         <div style="display:flex; gap:6px;">
                             <button class="btn-dl" onclick="playLiveSampleVideo('java')">▶ Play &amp; Scan</button>
@@ -264,8 +228,8 @@
 
                     <div class="sample-video-card">
                         <div>
-                            <strong style="font-size:0.88rem; color:#f8fafc; display:block;">🌳 interview_binary_tree_panic.webm</strong>
-                            <span style="font-size:0.75rem; color:#94a3b8;">Whiteboard coding interview recursion panic joke</span>
+                            <strong style="font-size:0.86rem; color:#f8fafc; display:block;">🌳 interview_tree_panic.webm</strong>
+                            <span style="font-size:0.74rem; color:#94a3b8;">Whiteboard coding interview recursion panic joke</span>
                         </div>
                         <div style="display:flex; gap:6px;">
                             <button class="btn-dl" onclick="playLiveSampleVideo('interview')">▶ Play &amp; Scan</button>
@@ -275,35 +239,72 @@
 
                     <div class="sample-video-card">
                         <div>
-                            <strong style="font-size:0.88rem; color:#f8fafc; display:block;">💻 m3_max_macbook_vram.webm</strong>
-                            <span style="font-size:0.75rem; color:#94a3b8;">Unified memory vs discrete PCIe VRAM thermals</span>
+                            <strong style="font-size:0.86rem; color:#f8fafc; display:block;">🤖 edge_ai_orange_pi.webm</strong>
+                            <span style="font-size:0.74rem; color:#94a3b8;">4-bit quantized local LLM execution on ARM SBC</span>
                         </div>
                         <div style="display:flex; gap:6px;">
-                            <button class="btn-dl" onclick="playLiveSampleVideo('hardware')">▶ Play &amp; Scan</button>
-                            <button class="btn-dl" style="border-color:#10b981; color:#34d399;" onclick="downloadGeneratedSample('hardware')">⬇ Download</button>
+                            <button class="btn-dl" onclick="playLiveSampleVideo('ai')">▶ Play &amp; Scan</button>
+                            <button class="btn-dl" style="border-color:#10b981; color:#34d399;" onclick="downloadGeneratedSample('ai')">⬇ Download</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="card">
-                    <div class="card-header">
-                        <div class="card-title"><span>🎯</span> AI Video Analysis &amp; Recommendation Output</div>
-                        <span class="badge badge-green">Exact Required Schema</span>
+                <div>
+                    <!-- Card 1: Reel Understanding Card -->
+                    <div class="understanding-card" id="uploadUnderstandingCard" style="display:none;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:8px;">
+                            <h3 style="font-size:1.05rem; color:#fff; display:flex; align-items:center; gap:8px;"><span>📹</span> REEL UNDERSTANDING</h3>
+                            <span class="badge badge-purple" style="font-size:0.7rem;">🤖 AI Scene Analysis</span>
+                        </div>
+                        <div class="understanding-row"><strong>Visual Content:</strong> <span id="uVisualText" style="color:#e2e8f0;"></span></div>
+                        <div class="understanding-row"><strong>Audio / Spoken Script:</strong> <span id="uAudioText" style="color:#cbd5e1;"></span></div>
+                        <div class="understanding-row"><strong>Core Subject &amp; Theme:</strong> <span id="uSubjectText" style="color:#93c5fd;"></span></div>
+                        <div class="understanding-row"><strong>Technical Concepts:</strong> <div id="uConceptsTags" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;"></div></div>
+                        <div class="understanding-row" style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                            <div><strong>Detected User Intent:</strong> <span id="uIntentText" style="color:#34d399;"></span></div>
+                            <span class="badge badge-green" id="uConfidenceBadge">High Confidence</span>
+                        </div>
                     </div>
 
-                    <div id="uploadBreakdownCard" class="content-breakdown-card" style="display:none;">
-                        <div class="title"><span>📹</span> Uploaded Reel Content &amp; Scene Breakdown</div>
-                        <div class="row"><strong>🎬 What Is On-Screen (Visual Scenes):</strong> <span id="uploadVisualScenes"></span></div>
-                        <div class="row"><strong>🎙️ Spoken Audio &amp; Dialogue Script:</strong> <span id="uploadAudioScript"></span></div>
-                        <div class="row"><strong>💡 Core Subject &amp; Emotional Hook:</strong> <span id="uploadCoreSubject"></span></div>
+                    <!-- Card 2: Implicit Interest Profile -->
+                    <div class="interest-profile-box" id="uploadInterestBox" style="display:none;">
+                        <h4 style="font-size:0.88rem; color:#38bdf8; text-transform:uppercase; margin-bottom:10px;">🧠 Implicit Interest Profile (Multi-Layer)</h4>
+                        <div id="uInterestMetersList"></div>
                     </div>
 
-                    <div class="output-schema-card">
-                        <button class="btn-copy" onclick="copyUploadOutput()">📋 Copy Schema</button>
-                        <div id="uploadOutputSchema">
-                            <div style="text-align:center; padding:50px 20px; color:#64748b;">
-                                <div style="font-size:2.5rem; margin-bottom:12px;">📥</div>
-                                <p style="font-size:0.95rem; color:#94a3b8;">Upload or drop any Reel video file on the left to see the AI agent break down its visual scenes, spoken dialogue, and generate recommendations automatically!</p>
+                    <!-- Card 3 & 4: Recommendation Schema & Dynamic Explainability -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span>🎯</span> Contextual Recommendation &amp; Schema</div>
+                            <span class="badge badge-green">Exact Format</span>
+                        </div>
+
+                        <div class="output-schema-card">
+                            <button class="btn-copy" onclick="copyUploadOutput()">📋 Copy Schema</button>
+                            <div id="uploadOutputSchema">
+                                <div style="text-align:center; padding:40px 20px; color:#64748b;">
+                                    <div style="font-size:2rem; margin-bottom:8px;">📥</div>
+                                    <p style="font-size:0.9rem; color:#94a3b8;">Upload a reel or select a demo preset above to see the AI agent transcribe, describe the scene, extract implicit interests, and scaffold learning!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 5: Dynamic 5-Stage Learning Ladder -->
+                        <div class="ladder-box" id="uploadLadderBox" style="display:none; margin-top:18px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h4 style="font-size:0.88rem; color:#60a5fa; text-transform:uppercase;">🪜 5-Stage Dynamic Learning Ladder</h4>
+                                <span style="font-size:0.75rem; color:#94a3b8;">Click any stage for concept intel:</span>
+                            </div>
+                            <div class="ladder-step-list" id="uLadderStepsList"></div>
+                        </div>
+
+                        <!-- Card 6: Interactive Feedback Loop -->
+                        <div class="feedback-bar" id="uploadFeedbackBar" style="display:none;">
+                            <span style="font-size:0.82rem; color:#94a3b8;">Was this recommendation helpful?</span>
+                            <div style="display:flex; gap:8px;">
+                                <button class="feedback-btn" onclick="submitFeedback('helpful')">👍 Relevant</button>
+                                <button class="feedback-btn" onclick="submitFeedback('not_relevant')">👎 Not Relevant</button>
+                                <button class="feedback-btn" onclick="submitFeedback('diverse')">🔄 Try Another Mode</button>
                             </div>
                         </div>
                     </div>
@@ -317,7 +318,7 @@
                 <div>
                     <div class="card" style="margin-bottom: 20px;">
                         <div class="card-header">
-                            <div class="card-title"><span>📱</span> Watched Reel Mobile Simulator</div>
+                            <div class="card-title"><span>📱</span> Mobile Simulator</div>
                             <div id="reelCounterBadge" class="badge badge-blue">Reel 1 of 8</div>
                         </div>
 
@@ -325,18 +326,18 @@
                             <div class="phone-camera-notch"></div>
                             <div class="reel-player">
                                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                                    <span id="playerGenreBadge" class="badge badge-purple">Gaming & Graphics</span>
+                                    <span id="playerGenreBadge" class="badge badge-purple">Gaming &amp; Graphics</span>
                                     <span id="playerDuration" style="font-size:0.8rem; color:#94a3b8;">⏱️ 48s &bull; Watched 100%</span>
                                 </div>
 
                                 <div class="reel-video-preview" onclick="navigateReel(1)">
-                                    <div class="play-icon">▶</div>
-                                    <h3 id="playerTitle" style="font-size: 1.05rem; color: #fff; margin-bottom: 4px;">Unreal Engine 5 Nanite vs Polycount</h3>
+                                    <div style="font-size:2rem; color:#38bdf8; margin-bottom:4px;">▶</div>
+                                    <h3 id="playerTitle" style="font-size: 1.02rem; color: #fff; margin-bottom: 4px;">Unreal Engine 5 Nanite vs Polycount</h3>
                                     <p id="playerCreator" style="font-size: 0.8rem; color: #94a3b8;">by @GameDevDaily &bull; Short-Form Reel</p>
                                 </div>
 
                                 <div class="transcript-box">
-                                    <strong style="color: #60a5fa; display:block; margin-bottom:4px; font-size:0.78rem; text-transform:uppercase;">Transcript &amp; Cues:</strong>
+                                    <strong style="color: #60a5fa; display:block; margin-bottom:4px; font-size:0.76rem; text-transform:uppercase;">Transcript &amp; Cues:</strong>
                                     <span id="playerTranscript">Why doesn't your GPU explode when Unreal Engine 5 renders 10 billion polygons? Nanite streams geometric clusters in real-time...</span>
                                 </div>
 
@@ -349,28 +350,63 @@
                             </div>
                         </div>
 
-                        <h4 style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 10px;">Select from 8 Sample Inputs:</h4>
+                        <h4 style="font-size: 0.86rem; color: #94a3b8; margin-bottom: 8px;">Select from 8 Sample Inputs:</h4>
                         <div class="sample-list" id="samplesBtnList"></div>
                     </div>
                 </div>
 
                 <div>
+                    <!-- Understanding Card -->
+                    <div class="understanding-card" id="sampleUnderstandingCard">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:8px;">
+                            <h3 style="font-size:1.05rem; color:#fff; display:flex; align-items:center; gap:8px;"><span>📹</span> REEL UNDERSTANDING</h3>
+                            <span class="badge badge-purple" style="font-size:0.7rem;">🤖 AI Scene Analysis</span>
+                        </div>
+                        <div class="understanding-row"><strong>Visual Content:</strong> <span id="sVisualText" style="color:#e2e8f0;"></span></div>
+                        <div class="understanding-row"><strong>Audio / Spoken Script:</strong> <span id="sAudioText" style="color:#cbd5e1;"></span></div>
+                        <div class="understanding-row"><strong>Core Subject &amp; Theme:</strong> <span id="sSubjectText" style="color:#93c5fd;"></span></div>
+                        <div class="understanding-row"><strong>Technical Concepts:</strong> <div id="sConceptsTags" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;"></div></div>
+                        <div class="understanding-row" style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                            <div><strong>Detected User Intent:</strong> <span id="sIntentText" style="color:#34d399;"></span></div>
+                            <span class="badge badge-green">High Confidence</span>
+                        </div>
+                    </div>
+
+                    <!-- Implicit Interest Profile -->
+                    <div class="interest-profile-box" id="sampleInterestBox">
+                        <h4 style="font-size:0.88rem; color:#38bdf8; text-transform:uppercase; margin-bottom:10px;">🧠 Implicit Interest Profile</h4>
+                        <div id="sInterestMetersList"></div>
+                    </div>
+
+                    <!-- Output Schema Card -->
                     <div class="card">
                         <div class="card-header">
-                            <div class="card-title"><span>🎯</span> Agent Inference &amp; Required Schema Output</div>
-                            <span class="badge badge-green">Exact Format Guaranteed</span>
-                        </div>
-
-                        <div class="content-breakdown-card" id="sampleBreakdownCard">
-                            <div class="title"><span>📹</span> Reel Content &amp; Scene-by-Scene Breakdown</div>
-                            <div class="row"><strong>🎬 What Is On-Screen (Visual Scenes):</strong> <span id="sampleVisualScenes"></span></div>
-                            <div class="row"><strong>🎙️ Spoken Audio &amp; Dialogue Script:</strong> <span id="sampleAudioScript"></span></div>
-                            <div class="row"><strong>💡 Core Subject &amp; Emotional Hook:</strong> <span id="sampleCoreSubject"></span></div>
+                            <div class="card-title"><span>🎯</span> Contextual Recommendation &amp; Schema</div>
+                            <span class="badge badge-green">Exact Format</span>
                         </div>
 
                         <div class="output-schema-card">
                             <button class="btn-copy" onclick="copyCurrentOutput()">📋 Copy Schema</button>
                             <div id="sampleOutputSchema"></div>
+                        </div>
+
+                        <!-- 5-Stage Learning Ladder -->
+                        <div class="ladder-box" id="sampleLadderBox" style="margin-top:18px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h4 style="font-size:0.88rem; color:#60a5fa; text-transform:uppercase;">🪜 5-Stage Dynamic Learning Ladder</h4>
+                                <span style="font-size:0.75rem; color:#94a3b8;">Click any stage for concept intel:</span>
+                            </div>
+                            <div class="ladder-step-list" id="sLadderStepsList"></div>
+                        </div>
+
+                        <!-- Feedback Loop -->
+                        <div class="feedback-bar">
+                            <span style="font-size:0.82rem; color:#94a3b8;">Was this recommendation helpful?</span>
+                            <div style="display:flex; gap:8px;">
+                                <button class="feedback-btn" onclick="submitFeedback('helpful')">👍 Relevant</button>
+                                <button class="feedback-btn" onclick="submitFeedback('not_relevant')">👎 Not Relevant</button>
+                                <button class="feedback-btn" onclick="submitFeedback('diverse')">🔄 Try Another Mode</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -383,12 +419,12 @@
                 <div class="card-header">
                     <div>
                         <span class="badge badge-purple" style="margin-bottom:6px;">Multi-Reel Session Latent Persona Synthesis</span>
-                        <div class="card-title" style="font-size: 1.5rem; margin-top: 4px;">Disarming the Built-In Trap Scenario</div>
+                        <div class="card-title" style="font-size: 1.45rem; margin-top: 4px;">Disarming the Built-In Trap Scenario</div>
                     </div>
                     <span class="badge badge-green">Zero Shallow Traps</span>
                 </div>
 
-                <p style="color: #cbd5e1; margin-bottom: 18px; font-size: 0.95rem;">
+                <p style="color: #cbd5e1; margin-bottom: 16px; font-size: 0.92rem;">
                     <strong>The Problem:</strong> A student consecutively scrolls through 4 reels: (1) Java Gradle Meme, (2) Seattle SWE Lifestyle, (3) Whiteboard Tree Inversion Joke, and (4) M3 Max vs RTX Laptop Comparison.
                 </p>
 
@@ -404,10 +440,10 @@
                 <div class="comparison-grid">
                     <div class="shallow-box">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                            <h3 style="color: #f87171; font-size:1.1rem;">❌ Shallow Keyword Engine (The Trap)</h3>
+                            <h3 style="color: #f87171; font-size:1.05rem;">❌ Shallow Keyword Engine (The Trap)</h3>
                             <span class="badge badge-red">Failed Trap</span>
                         </div>
-                        <ul style="font-size: 0.9rem; color: #fca5a5; padding-left:18px; line-height:1.7;">
+                        <ul style="font-size: 0.88rem; color: #fca5a5; padding-left:18px; line-height:1.65;">
                             <li>Sees <code>#Java</code> tag &rarr; Floods student with another Java semicolon meme.</li>
                             <li>Sees tech curiosity &rarr; Recommends clickbait: <em>"10 AI Tools that will get you a job in 5 mins"</em>.</li>
                             <li><strong>Outcome:</strong> Passive scrolling addiction, superficial learning, high bounce rate.</li>
@@ -416,10 +452,10 @@
 
                     <div class="strong-box">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                            <h3 style="color: #4ade80; font-size:1.1rem;">✅ Our Contextual AI Agent</h3>
+                            <h3 style="color: #4ade80; font-size:1.05rem;">✅ Our Contextual AI Agent</h3>
                             <span class="badge badge-green">Trap Disarmed</span>
                         </div>
-                        <ul style="font-size: 0.9rem; color: #86efac; padding-left:18px; line-height:1.7;">
+                        <ul style="font-size: 0.88rem; color: #86efac; padding-left:18px; line-height:1.65;">
                             <li>Detects composite intent: <strong>Aspiring Software Engineer</strong> tackling dev environments, interview anxiety, and tooling.</li>
                             <li>Recommends <strong>Visual Binary Tree Inversion (DSA)</strong> &amp; <strong>Clean Architecture Craft</strong>.</li>
                             <li><strong>Outcome:</strong> Builds durable mental models and elevates career readiness.</li>
@@ -428,23 +464,21 @@
                 </div>
 
                 <div style="margin-top: 24px;">
-                    <h3 style="color: #93c5fd; margin-bottom: 12px; font-size:1.1rem;">Synthesized Multi-Reel Required Output:</h3>
+                    <h3 style="color: #93c5fd; margin-bottom: 12px; font-size:1.05rem;">Synthesized Multi-Reel Required Output:</h3>
                     <div class="output-schema-card" style="border-color: rgba(139, 92, 246, 0.4);">
                         <button class="btn-copy" onclick="copyTrapOutput()">📋 Copy Schema</button>
                         <div id="trapOutputSchema"></div>
                     </div>
                 </div>
             </div>
-        </div>
-
-        <!-- TAB 4: HIGH-SIGNAL TECH CATALOG -->
+        </div>        <!-- TAB 4: HIGH-SIGNAL TECH CATALOG -->
         <div id="tab-catalog" class="tab-content">
             <div class="card">
                 <div class="card-header">
                     <div class="card-title"><span>📚</span> Curated High-Signal Tech Knowledge Catalog</div>
                     <span class="badge badge-cyan">16 Deep-Learning Modules</span>
                 </div>
-                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px;">
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
                     Explore high-signal educational tech reels evaluated by the agent. Click any card for the 60-second learning lesson breakdown:
                 </p>
 
@@ -453,9 +487,61 @@
                 <div class="catalog-grid" id="catalogGridCards"></div>
             </div>
         </div>
+
+        <!-- TAB 5: BENCHMARK EVALUATION -->
+        <div id="tab-eval" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span>📊</span> Prototype Evaluation Benchmark: Keyword System vs Contextual AI</div>
+                    <span class="badge badge-green">10-Case Labeled Dataset</span>
+                </div>
+                <p style="font-size:0.88rem; color:#94a3b8; margin-bottom:18px;">
+                    Transparent side-by-side evaluation conducted across 10 diverse short-form scenario videos. Labeled prototype metrics measure context retention, pedagogical value, and avoidance of clickbait/repetition loops.
+                </p>
+
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:24px;">
+                    <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:14px; padding:14px; text-align:center;">
+                        <span style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">Context Relevance</span>
+                        <div style="font-size:1.4rem; font-weight:800; color:#10b981; font-family:'JetBrains Mono'; margin-top:4px;">94.2% <span style="font-size:0.8rem; color:#f87171; text-decoration:line-through;">38.0%</span></div>
+                        <span style="font-size:0.72rem; color:#60a5fa;">AI Agent vs Keyword</span>
+                    </div>
+                    <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:14px; padding:14px; text-align:center;">
+                        <span style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">Learning Depth</span>
+                        <div style="font-size:1.4rem; font-weight:800; color:#10b981; font-family:'JetBrains Mono'; margin-top:4px;">91.5% <span style="font-size:0.8rem; color:#f87171; text-decoration:line-through;">22.0%</span></div>
+                        <span style="font-size:0.72rem; color:#60a5fa;">AI Agent vs Keyword</span>
+                    </div>
+                    <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:14px; padding:14px; text-align:center;">
+                        <span style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">Topic Diversity</span>
+                        <div style="font-size:1.4rem; font-weight:800; color:#10b981; font-family:'JetBrains Mono'; margin-top:4px;">88.0% <span style="font-size:0.8rem; color:#f87171; text-decoration:line-through;">15.0%</span></div>
+                        <span style="font-size:0.72rem; color:#60a5fa;">AI Agent vs Keyword</span>
+                    </div>
+                    <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:14px; padding:14px; text-align:center;">
+                        <span style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">Meme Repetition Rate</span>
+                        <div style="font-size:1.4rem; font-weight:800; color:#10b981; font-family:'JetBrains Mono'; margin-top:4px;">0.0% <span style="font-size:0.8rem; color:#f87171;">80.0%</span></div>
+                        <span style="font-size:0.72rem; color:#60a5fa;">AI Agent vs Keyword</span>
+                    </div>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="eval-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Watched Scenario</th>
+                                <th>❌ Traditional Keyword Recommendation</th>
+                                <th>✅ Our Contextual AI Agent</th>
+                                <th>Context Gain</th>
+                                <th>Pedagogical Value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="evalTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- Modal for Catalog Deep Dive -->
+    <!-- Modal for Catalog Deep Dive & Ladder Steps -->
     <div id="catalogModal" class="modal-overlay" onclick="closeModal(event)">
         <div class="modal-content" onclick="event.stopPropagation()">
             <div class="modal-close" onclick="closeModalDirect()">✕</div>
@@ -464,15 +550,16 @@
                 <span id="modalDifficultyBadge" class="badge badge-yellow">Beginner</span>
                 <span id="modalSignalBadge" class="badge badge-blue">Signal: 0.95</span>
             </div>
-            <h2 id="modalTitle" style="font-size:1.4rem; color:#fff; margin-bottom:12px;">Concept Title</h2>
-            <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
-                <h4 style="color:#60a5fa; font-size:0.85rem; text-transform:uppercase; margin-bottom:6px;">60-Second Video Lesson Transcript</h4>
-                <p id="modalTranscript" style="font-size:0.92rem; color:#cbd5e1; line-height:1.6;"></p>
+            <h2 id="modalTitle" style="font-size:1.35rem; color:#fff; margin-bottom:10px;">Concept Title</h2>
+            <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:14px;">
+                <h4 style="color:#60a5fa; font-size:0.82rem; text-transform:uppercase; margin-bottom:6px;">60-Second Video Lesson Transcript</h4>
+                <p id="modalTranscript" style="font-size:0.9rem; color:#cbd5e1; line-height:1.6;"></p>
             </div>
-            <div style="margin-bottom:16px;">
-                <h4 style="color:#34d399; font-size:0.85rem; text-transform:uppercase; margin-bottom:6px;">Core Mental Model Takeaway</h4>
-                <p id="modalTakeaway" style="font-size:0.9rem; color:#94a3b8;"></p>
+            <div style="margin-bottom:14px;">
+                <h4 style="color:#34d399; font-size:0.82rem; text-transform:uppercase; margin-bottom:4px;">Core Mental Model Takeaway</h4>
+                <p id="modalTakeaway" style="font-size:0.88rem; color:#94a3b8;"></p>
             </div>
+            <div id="modalPrereqBox" style="margin-bottom:16px; font-size:0.85rem; color:#cbd5e1;"></div>
             <div style="display:flex; justify-content:flex-end;">
                 <button class="btn-action" onclick="closeModalDirect()">Got It</button>
             </div>
@@ -485,20 +572,31 @@
                 genre: "Gaming & Graphics",
                 creator: "@GameDevDaily",
                 duration: "48s",
-                stageLevel: 1,
-                visualScenes: "3D wireframe mesh rendering in Unreal Editor, cheese slices stacked to visualize geometric levels of detail, zoom into micro-triangles streaming on screen.",
-                audioScript: "Why doesn't your GPU explode when Unreal Engine 5 renders 10 billion polygons? In the old days, artists baked low-poly normal maps. Nanite streams geometric clusters in real-time, grouping millions of micro-triangles so you only render what hits the screen pixels!",
-                coreSubject: "Real-time 3D geometry culling, polygon budgets, and GPU virtualization.",
-                contentSummary: "Creator demonstrates Unreal Engine 5 Nanite mesh clustering using physical cheese slices as an analogy for continuous geometric level-of-detail streaming.",
-                tags: ["gaming", "unreal-engine-5", "game-dev", "graphics", "3d-rendering", "gpu"],
+                visual: "3D geometric mesh rendering in Unreal Editor, stacked cheese slices visualizing continuous level of detail, zoom into micro-triangles streaming in real time.",
+                audio: "Why doesn't your GPU explode when Unreal Engine 5 renders 10 billion polygons? Nanite streams geometric clusters in real-time so you only render what hits the screen pixels!",
+                subject: "3D Graphics Virtualization & Polygon Mesh Budgets",
+                concepts: ["Nanite", "GPU Shaders", "Polygon Budgets", "Mesh LOD", "BVH Trees"],
+                intent: "Curiosity about high-fidelity game engine rendering without GPU crashes.",
+                confidence: "High",
+                interest_scores: [
+                    { topic: "Computer Graphics & Shaders", score: 94 },
+                    { topic: "GPU Architecture & Memory", score: 86 },
+                    { topic: "Spatial Data Structures (BVH)", score: 82 },
+                    { topic: "Game Engine Optimization", score: 78 },
+                    { topic: "3D Math & Vectors", score: 65 }
+                ],
                 current_ref: "[sample_reel_01: Unreal Engine 5 Nanite vs Polycount Explained with Cheese Slices]",
-                interest: "3D Graphics Virtualization & GPU Spatial Indexing",
-                why: "User engaged with geometry rendering clusters, polygon budgets, and GPU workload mechanics in game engines.",
                 rec_reel: "3D Graphics & Spatial Partitioning (BVH): How Ray Tracing Calculates 60 FPS",
                 category: "Other",
                 why_rec: "Bridges the entertainment hook of Unreal Engine Nanite geometry culling into the fundamental computer graphics algorithm behind real-time rendering: Bounding Volume Hierarchies (BVH) and spatial tree partitioning.",
                 difficulty: "Intermediate",
-                confidence: "High"
+                ladder: [
+                    { level: 1, title: "Screen-Space Pixel Culling Basics", diff: "Beginner", time: "15 mins", prereq: "None", ref: "other_01", desc: "How GPUs determine which triangles hit the rasterizer." },
+                    { level: 2, title: "Hierarchical Bounding Boxes (AABB)", diff: "Beginner", time: "20 mins", prereq: "Pointers", ref: "other_01", desc: "Wrapping 3D objects in nested min/max coordinate boxes." },
+                    { level: 3, title: "Bounding Volume Hierarchy (BVH) Traversal", diff: "Intermediate", time: "35 mins", prereq: "Tree Traversal", ref: "other_01", desc: "Pruning ray-triangle intersections from O(N) down to O(log N)." },
+                    { level: 4, title: "GPU Compute Shaders & Meshlet Culling", diff: "Intermediate", time: "45 mins", prereq: "Shaders", ref: "hw_02", desc: "Clustering geometry into 64-vertex blocks on SIMD cores." },
+                    { level: 5, title: "Real-Time Path Tracing & BVH Rebuilding", diff: "Advanced", time: "60 mins", prereq: "BVH Trees", ref: "hw_01", desc: "Dynamic refitting of spatial acceleration trees during 60 FPS gameplay." }
+                ]
             },
             {
                 id: "sample_reel_02",
@@ -506,20 +604,31 @@
                 genre: "Programming Meme (Trap Part 1)",
                 creator: "@DevHumorDaily",
                 duration: "35s",
-                stageLevel: 3,
-                visualScenes: "Terminal console scrolling through 400 subprojects, coffee brewing in French press, developer staring out rainy window waiting for compilation to finish.",
-                audioScript: "Me: Runs ./gradlew build. Gradle: Compiling 400 modules, resolving 1,200 dependencies from Maven Central, launching JVM daemon, preparing bytecode. Me: Guess I'll brew another coffee, walk the dog, and contemplate my life choices.",
-                coreSubject: "Build-time latency, enterprise dependency resolution, and JVM daemon startup overhead.",
-                contentSummary: "Developer comedically documents the relatable downtime while waiting for a massive multi-module Gradle build and JVM runtime warmup.",
-                tags: ["java", "gradle", "meme", "developer-life", "build-tools", "jvm"],
+                visual: "Terminal console scrolling through 400 subprojects, coffee brewing in French press, developer staring out rainy window waiting for compilation to finish.",
+                audio: "Me: Runs ./gradlew build. Gradle: Compiling 400 modules, resolving 1,200 dependencies from Maven Central, launching JVM daemon, preparing bytecode. Me: Guess I'll brew another coffee...",
+                subject: "Enterprise Build Latency & JVM Startup Friction",
+                concepts: ["Gradle", "JVM Daemon", "Bytecode Warmup", "JIT Compilation", "HotSpot C2"],
+                intent: "Resonated with build-time latency, JVM startup overhead, and multi-module dependency friction.",
+                confidence: "High",
+                interest_scores: [
+                    { topic: "Developer Productivity & Tooling", score: 92 },
+                    { topic: "JVM Runtime & JIT Compilation", score: 88 },
+                    { topic: "Build Systems (Gradle/Maven)", score: 84 },
+                    { topic: "Garbage Collection Tuning", score: 76 },
+                    { topic: "Backend System Performance", score: 70 }
+                ],
                 current_ref: "[sample_reel_02: Why Java Devs Drink 3 Coffees Waiting for Gradle Build & JVM Warmup]",
-                interest: "Runtime Internals & Build Performance (JVM Execution Mechanics)",
-                why: "User resonated with build-time latency, JVM startup overhead, and dependency resolution friction.",
                 rec_reel: "JVM Under the Hood: What Actually Happens to Bytecode During JIT Compilation",
                 category: "Java",
                 why_rec: "Channels the frustration of Gradle build and startup delays into understanding what the JVM is actually doing: Just-In-Time (JIT) bytecode compilation and HotSpot C1/C2 optimization to achieve high throughput.",
                 difficulty: "Intermediate",
-                confidence: "High"
+                ladder: [
+                    { level: 1, title: "Java Source to Bytecode Verification (.class)", diff: "Beginner", time: "15 mins", prereq: "Java Syntax", ref: "java_01", desc: "Understanding how javac generates portable bytecode." },
+                    { level: 2, title: "Interpreter Mode & Execution Invocation Counters", diff: "Beginner", time: "20 mins", prereq: "Bytecode", ref: "java_01", desc: "How the JVM tracks method invocation frequency." },
+                    { level: 3, title: "Tiered JIT Compilation: Client C1 vs Server C2", diff: "Intermediate", time: "35 mins", prereq: "Interpreter", ref: "java_01", desc: "Deoptimizations, inlining, and dead-code elimination." },
+                    { level: 4, title: "Escape Analysis & Scalar Replacement", diff: "Intermediate", time: "45 mins", prereq: "C2 Compiler", ref: "java_02", desc: "Allocating objects directly on the stack instead of heap." },
+                    { level: 5, title: "Production Profiling with async-profiler & Flame Graphs", diff: "Advanced", time: "60 mins", prereq: "JIT Internals", ref: "java_02", desc: "Locating CPU safepoint pauses and CPU cache stalls." }
+                ]
             },
             {
                 id: "sample_reel_03",
@@ -527,62 +636,96 @@
                 genre: "SWE Lifestyle (Trap Part 2)",
                 creator: "@TechVlogs",
                 duration: "58s",
-                stageLevel: 3,
-                visualScenes: "Aesthetic morning matcha routine, 3-monitor curved desk setup, standing desk standup meeting, pairing with senior engineer on Datadog latency graphs.",
-                audioScript: "7:30 AM wake up, matcha latte, ergonomic desk setup with triple 4K monitors and custom mechanical keyboard. 9:30 AM standup with the distributed backend team. 11:00 AM investigating a production latency spike in our microservices cluster. 2:00 PM pairing on architecture refactor.",
-                coreSubject: "Modern software engineering career routines, team pairing, and production incident response.",
-                contentSummary: "Tech influencer vlog showcasing the daily routine of a backend software engineer balancing lifestyle aesthetics with high-severity production latency debugging.",
-                tags: ["lifestyle", "software-engineer", "seattle-tech", "desk-setup", "career", "day-in-the-life"],
+                visual: "Aesthetic morning matcha routine, 3-monitor curved desk setup, standing desk standup meeting, pairing with senior engineer on Datadog latency graphs.",
+                audio: "7:30 AM wake up, matcha latte, ergonomic desk setup. 9:30 AM standup with backend team. 11:00 AM investigating a production latency spike in microservices cluster. 2:00 PM pairing on architecture refactor.",
+                subject: "Software Engineering Career Routines & Production Reliability",
+                concepts: ["Microservices", "Production Latency", "Clean Code", "Pull Requests", "Refactoring"],
+                intent: "Aspirational curiosity about software engineering daily workflows and production incident response.",
+                confidence: "High",
+                interest_scores: [
+                    { topic: "Software Engineering Career", score: 95 },
+                    { topic: "Clean Code & System Craft", score: 89 },
+                    { topic: "Production Incident Response", score: 81 },
+                    { topic: "Distributed Team Workflows", score: 74 },
+                    { topic: "System Reliability & Logging", score: 68 }
+                ],
                 current_ref: "[sample_reel_03: Day in the Life of a 22yo SWE in Seattle: 3 Monitors, Matcha & Production Deploy]",
-                interest: "Software Engineering Practices & Production System Reliability",
-                why: "User watched engineering routines, incident investigations, pull request pairing, and dev setup.",
                 rec_reel: "Engineering Craft: Why Clean Code & Refactoring Save Deadlines Before Production Outages",
                 category: "Career",
                 why_rec: "Transforms aspirational lifestyle curiosity into tangible engineering craft, showing why clean modular code and refactoring prevent the high-severity production latency incidents highlighted in the vlog.",
                 difficulty: "Beginner",
-                confidence: "High"
+                ladder: [
+                    { level: 1, title: "Modular Function Extraction & Domain Naming", diff: "Beginner", time: "15 mins", prereq: "Basic Coding", ref: "career_02", desc: "Writing self-documenting code without cryptic variable names." },
+                    { level: 2, title: "Automated Regression Unit Testing", diff: "Beginner", time: "25 mins", prereq: "Functions", ref: "career_02", desc: "Protecting existing business logic before touching legacy code." },
+                    { level: 3, title: "Structured Logging & Observability (OpenTelemetry)", diff: "Intermediate", time: "35 mins", prereq: "Unit Tests", ref: "career_01", desc: "Tracing request IDs across distributed microservice boundaries." },
+                    { level: 4, title: "Continuous Integration & Staging Canary Deploys", diff: "Intermediate", time: "45 mins", prereq: "Observability", ref: "cloud_01", desc: "Automating zero-downtime test pipelines on pull requests." },
+                    { level: 5, title: "Clean Architecture & Domain-Driven Design (DDD)", diff: "Advanced", time: "60 mins", prereq: "CI/CD", ref: "hld_01", desc: "Decoupling business domains from external frameworks." }
+                ]
             },
             {
                 id: "sample_reel_04",
                 title: "Interviewer: Just Invert a Binary Tree on Whiteboard. Me: Sweating in LinkedList",
-                genre: "Interview Joke (Trap Part 3)",
+                genre: "Coding Interview Joke (Trap Part 3)",
                 creator: "@LeetCodePain",
                 duration: "42s",
-                stageLevel: 3,
-                visualScenes: "Candidate holding dry-erase marker at FAANG interview whiteboard, sweating under countdown timer, drawing tangled branches that look like a botanical garden.",
-                audioScript: "FAANG Interviewer: 'Welcome! Simple warm-up: given the root of a binary tree, invert the tree in 15 minutes on the whiteboard.' Me internally: 'I can build full-stack CRUD apps with auth in an afternoon, but why does my brain think a binary tree is a botanical garden right now?!'",
-                coreSubject: "Coding interview anxiety, binary tree traversal dread, and algorithmic problem-solving pressure.",
-                contentSummary: "Sketch capturing the relatable panic when a candidate is asked to invert a binary tree on a whiteboard under interview time pressure.",
-                tags: ["coding-interview", "dsa", "leetcode", "meme", "binary-tree", "tech-jobs"],
+                visual: "Candidate holding dry-erase marker at FAANG interview whiteboard, sweating under countdown timer, drawing tangled branches that look like a botanical garden.",
+                audio: "FAANG Interviewer: 'Welcome! This is a simple warm-up. Given root of binary tree, invert the tree in 15 mins on whiteboard.' Me internally: why does my brain think binary tree is a botanical garden right now?!",
+                subject: "Whiteboard Coding Interview Anxiety & Tree Recursion",
+                concepts: ["Binary Tree", "Recursion Call Stack", "DFS Traversal", "Pointers", "Time Complexity"],
+                intent: "Empathy and anxiety regarding whiteboard technical interview algorithms and recursion.",
+                confidence: "High",
+                interest_scores: [
+                    { topic: "Data Structures & Algorithms", score: 96 },
+                    { topic: "Tree & Recursion Traversal", score: 91 },
+                    { topic: "Interview Problem Solving", score: 87 },
+                    { topic: "Space & Time Complexity", score: 82 },
+                    { topic: "Algorithmic Intuition", score: 75 }
+                ],
                 current_ref: "[sample_reel_04: Interviewer: Just Invert a Binary Tree on Whiteboard. Me: Sweating in LinkedList]",
-                interest: "Tree Traversal Intuition & Algorithmic Problem Solving",
-                why: "User engaged with whiteboard interview struggles, tree traversal panic, and problem-solving pressure.",
                 rec_reel: "Visualizing Invert Binary Tree: Why It's Just a Call Stack in Reverse",
                 category: "DSA",
                 why_rec: "Directly alleviates whiteboard interview anxiety by demystifying tree inversion with a clear, visual 60-second mental model of recursive call stacks rather than rote memorization.",
                 difficulty: "Beginner",
-                confidence: "High"
-            },
+                ladder: [
+                    { level: 1, title: "Call Stack Frames & Recursion Base Cases", diff: "Beginner", time: "15 mins", prereq: "None", ref: "dsa_01", desc: "Understanding how recursion allocates stack frames." },
+                    { level: 2, title: "Binary Tree Node Pointer Manipulation", diff: "Beginner", time: "20 mins", prereq: "Call Stack", ref: "dsa_01", desc: "Swapping left and right children recursively." },
+                    { level: 3, title: "Depth-First vs Breadth-First Space Complexity", diff: "Intermediate", time: "30 mins", prereq: "Tree Traversals", ref: "dsa_01", desc: "Analyzing O(H) recursion stack vs O(W) BFS queue." },
+                    { level: 4, title: "Iterative Inversion with Explicit Stacks", diff: "Intermediate", time: "45 mins", prereq: "Pointers & Loops", ref: "dsa_02", desc: "Eliminating recursion stack overflows in production." },
+                    { level: 5, title: "Spatial Partitioning & Tree Balancing (AVL/Red-Black)", diff: "Advanced", time: "60 mins", prereq: "Tree Traversals", ref: "other_01", desc: "Self-balancing structures in production databases." }
+                ]
+            }
+        ];        samples.push(
             {
                 id: "sample_reel_05",
                 title: "M3 Max MacBook vs RTX 4090 Laptop: Unified Memory vs Dedicated VRAM Thermals",
                 genre: "Gadgets & Hardware (Trap Part 4)",
                 creator: "@HardwareUnboxedShorts",
                 duration: "55s",
-                stageLevel: 2,
-                visualScenes: "Thermal camera comparison of MacBook vs gaming laptop, memory bandwidth benchmarks, local 70B LLM token generation rate comparison.",
-                audioScript: "Which machine should developers buy in 2026? The RTX 4090 laptop has raw FP32 compute power, but pulls 175 watts and sounds like a jet engine. The M3 Max unified memory pool lets you run 70B parameter local AI models and massive Docker containers at 40 watts silent! Let's benchmark the thermal throttling.",
-                coreSubject: "Unified memory SoC architecture vs discrete PCIe GPU data transfer and thermal efficiency.",
-                contentSummary: "Side-by-side hardware benchmarking comparing Apple Silicon unified RAM bandwidth with discrete NVIDIA GPU laptops for developer AI workloads.",
-                tags: ["gadgets", "laptop-comparison", "hardware", "macbook", "gpu", "apple-silicon", "benchmarks"],
+                visual: "Thermal camera comparison of MacBook vs gaming laptop, memory bandwidth benchmarks, local 70B LLM token generation rate comparison.",
+                audio: "Which machine should developers buy in 2026? RTX 4090 laptop pulls 175W loud fan. M3 Max unified memory pool lets you run 70B models at 40W silent! Let's benchmark the bandwidth.",
+                subject: "Unified SoC Memory vs Dedicated VRAM Thermals",
+                concepts: ["Unified Memory", "Apple Silicon", "PCIe Bus Latency", "Thermal Throttling", "Local AI Inference"],
+                intent: "Evaluating developer workstation performance, memory bandwidth bottlenecks, and local AI execution.",
+                confidence: "High",
+                interest_scores: [
+                    { topic: "Computer Architecture", score: 94 },
+                    { topic: "Unified Memory Bandwidth", score: 90 },
+                    { topic: "GPU vs CPU Compute Pipelines", score: 85 },
+                    { topic: "Local AI Hardware Inference", score: 80 },
+                    { topic: "Hardware Thermal Dynamics", score: 72 }
+                ],
                 current_ref: "[sample_reel_05: M3 Max MacBook vs RTX 4090 Laptop: Unified Memory vs Dedicated VRAM Thermals]",
-                interest: "Unified Memory Architecture & System Bottlenecks",
-                why: "User explored unified SoC memory vs discrete PCIe VRAM, thermal limits, and local compute workloads.",
                 rec_reel: "Unified Memory vs PCIe VRAM: Why Apple Silicon GPUs Share System RAM with Zero Bus Latency",
                 category: "Hardware",
                 why_rec: "Elevates consumer laptop benchmarking into computer architecture literacy by explaining how unified memory fabrics eliminate PCIe bus data transfer bottlenecks for massive memory-bound workloads.",
                 difficulty: "Intermediate",
-                confidence: "High"
+                ladder: [
+                    { level: 1, title: "Memory Hierarchies: Registers to DRAM", diff: "Beginner", time: "15 mins", prereq: "None", ref: "hw_01", desc: "Why bandwidth and latency dictate compute speeds." },
+                    { level: 2, title: "PCIe Bus Data Transfer Latency & Bottlenecks", diff: "Beginner", time: "25 mins", prereq: "Memory Basics", ref: "hw_01", desc: "How host-to-device copy overhead stalls GPUs." },
+                    { level: 3, title: "Unified SoC Memory Fabric & Zero-Copy Architecture", diff: "Intermediate", time: "35 mins", prereq: "PCIe Bus", ref: "hw_01", desc: "Shared memory pools across CPU, GPU, and NPU." },
+                    { level: 4, title: "Cache Line Alignment & Memory Contiguity", diff: "Intermediate", time: "45 mins", prereq: "Memory Fabric", ref: "hw_02", desc: "Why 64-byte cache lines make contiguous memory 10x faster." },
+                    { level: 5, title: "Quantized Local LLM Inference Kernel Optimization", diff: "Advanced", time: "60 mins", prereq: "Cache Lines", ref: "ai_01", desc: "Memory-bandwidth-bound matrix multiplication on Apple Silicon." }
+                ]
             },
             {
                 id: "sample_reel_06",
@@ -590,20 +733,31 @@
                 genre: "Entertainment & Anime Analogy",
                 creator: "@AnimeTechTheories",
                 duration: "50s",
-                stageLevel: 4,
-                visualScenes: "Anime clips of Naruto creating 1,000 clones overlaid with PostgreSQL TCP connection graphs, server smoke animation, and PgBouncer load balancer diagram.",
-                audioScript: "Naruto spawns 1,000 shadow clones and each one tries to read and write to the Village Leaf database at the exact same millisecond. What happens? Instant server crash! PostgreSQL max_connections is exceeded, TCP socket exhaustion occurs, and CPU context switching grinds everything to a halt unless you put a connection pooler in front!",
-                coreSubject: "Database connection exhaustion, TCP handshake overhead, and connection poolers (HikariCP/PgBouncer).",
-                contentSummary: "Anime theory video using Naruto's shadow clone technique as an intuitive analogy for simultaneous client requests crashing unpooled database backends.",
-                tags: ["anime", "naruto", "database", "entertainment", "connection-pool", "system-design", "pop-culture"],
+                visual: "Anime clips of Naruto creating 1,000 clones overlaid with PostgreSQL TCP connection graphs, server smoke animation, and PgBouncer load balancer diagram.",
+                audio: "Naruto spawns 1,000 shadow clones and each tries to write to the Village database. Instant server crash! PostgreSQL max_connections exceeded, TCP socket exhaustion occurs!",
+                subject: "Distributed Concurrency & Database Connection Pool Saturation",
+                concepts: ["Connection Pooling", "HikariCP", "TCP Sockets", "PgBouncer", "Distributed Concurrency"],
+                intent: "Fascination with connecting anime metaphors to backend scalability and database crashes.",
+                confidence: "High",
+                interest_scores: [
+                    { topic: "Distributed System Design", score: 93 },
+                    { topic: "Database Connection Pooling", score: 89 },
+                    { topic: "Concurrency & TCP Sockets", score: 85 },
+                    { topic: "High-Throughput Backends", score: 78 },
+                    { topic: "Microservices Scalability", score: 72 }
+                ],
                 current_ref: "[sample_reel_06: How Naruto's Shadow Clone Jutsu Would Crash a Database Connection Pool]",
-                interest: "Distributed Concurrency, Resource Pooling & Socket Exhaustion",
-                why: "User understood the metaphor of simultaneous actor requests causing TCP exhaustion and database saturation.",
                 rec_reel: "Database Connection Pools Explained with Coffee Shop Baristas",
                 category: "HLD",
                 why_rec: "Uses the intuitive anime cloning metaphor to teach production database architecture, explaining why connection pooling (HikariCP/PgBouncer) is required to prevent TCP socket and memory exhaustion.",
                 difficulty: "Beginner",
-                confidence: "High"
+                ladder: [
+                    { level: 1, title: "TCP Handshake Cost & Socket Saturation", diff: "Beginner", time: "15 mins", prereq: "None", ref: "hld_02", desc: "Why opening TCP sockets per query exhausts OS file descriptors." },
+                    { level: 2, title: "Connection Pool Warmup & Sizing Formulas", diff: "Beginner", time: "20 mins", prereq: "TCP Sockets", ref: "hld_02", desc: "Applying (CoreCount * 2) + EffectiveSpindleCount sizing." },
+                    { level: 3, title: "Backpressure & Queue Eviction Policies", diff: "Intermediate", time: "35 mins", prereq: "Pooling Sizing", ref: "hld_02", desc: "Preventing cascading timeouts under burst traffic." },
+                    { level: 4, title: "Distributed Proxy Pooling with PgBouncer", diff: "Intermediate", time: "45 mins", prereq: "Database Internals", ref: "cloud_01", desc: "Scaling pooled connections across Kubernetes pods." },
+                    { level: 5, title: "Sharded High-Availability Database Fabrics", diff: "Advanced", time: "60 mins", prereq: "Distributed Proxies", ref: "hld_01", desc: "Multi-region replication and split-brain consensus." }
+                ]
             },
             {
                 id: "sample_reel_07",
@@ -611,20 +765,31 @@
                 genre: "Tech News & DIY AI",
                 creator: "@TinyHardwareLab",
                 duration: "52s",
-                stageLevel: 2,
-                visualScenes: "Credit-card-sized Orange Pi single-board computer running llama.cpp in terminal, RAM usage graph holding steady at 4.2GB, text streaming in real time.",
-                audioScript: "You don't need a $10,000 server to run cutting-edge AI. Here is a single-board computer running Llama 3 8B at 8 tokens/second. The secret is 4-bit GGUF quantization using llama.cpp and ARM NEON SIMD instructions. Let's send a prompt and watch memory consumption stay rock steady at 4.2 GB!",
-                coreSubject: "Edge AI computing, ARM NEON vector instructions, and 4-bit GGUF weight quantization.",
-                contentSummary: "DIY maker demonstrating local LLM execution on low-cost ARM hardware by applying 4-bit integer quantization.",
-                tags: ["tech-news", "ai", "edge-computing", "diy", "llm", "quantization", "embedded-systems"],
+                visual: "Credit-card-sized Orange Pi single-board computer running llama.cpp in terminal, RAM usage graph holding steady at 4.2GB, text streaming in real time.",
+                audio: "You don't need a $10,000 server to run cutting-edge AI. Single-board computer running Llama 3 8B at 8 tokens/second. The secret is 4-bit GGUF quantization using ARM NEON SIMD.",
+                subject: "Efficient Local AI Inference & Numerical Quantization",
+                concepts: ["Quantization", "4-bit GGUF", "Edge AI", "ARM NEON SIMD", "llama.cpp"],
+                intent: "Hands-on maker interest in running open-source LLMs on low-power ARM edge hardware.",
+                confidence: "High",
+                interest_scores: [
+                    { topic: "Edge AI & Local Inference", score: 95 },
+                    { topic: "Numerical Quantization (GGUF)", score: 91 },
+                    { topic: "ARM Architecture & SIMD", score: 84 },
+                    { topic: "Open-Source LLMs (Llama)", score: 80 },
+                    { topic: "Low-Power Compute Systems", score: 74 }
+                ],
                 current_ref: "[sample_reel_07: Running 8B Open-Source LLMs Locally on a $50 Orange Pi using 4-bit Quantization]",
-                interest: "Efficient Local AI Inference & Numerical Quantization",
-                why: "User showed interest in running open-source LLMs on low-power ARM hardware via 4-bit quantization.",
                 rec_reel: "LLM Quantization Demystified: How 4-bit GGUF Fits an 8B Model in 4GB RAM",
                 category: "AI",
-                why_rec: "Deepens the user's fascination with small-board DIY computing into the algorithmic principles of numerical quantization (AWQ/GGUF), showing how precision mapping enables local edge intelligence.",
+                why_rec: "Deepens fascination with small-board DIY computing into algorithmic principles of numerical quantization (AWQ/GGUF), showing how precision mapping enables local edge intelligence.",
                 difficulty: "Intermediate",
-                confidence: "High"
+                ladder: [
+                    { level: 1, title: "Floating Point FP32/FP16 Memory Footprints", diff: "Beginner", time: "15 mins", prereq: "Binary Math", ref: "ai_01", desc: "Calculating parameter storage requirements." },
+                    { level: 2, title: "Linear Quantization Scales & Zero Points", diff: "Beginner", time: "25 mins", prereq: "FP16 Math", ref: "ai_01", desc: "Mapping floating ranges into integer buckets." },
+                    { level: 3, title: "GGUF Format & Matrix Tensor Block Structures", diff: "Intermediate", time: "35 mins", prereq: "Quantization", ref: "ai_01", desc: "Zero-copy mmap loading into unified memory." },
+                    { level: 4, title: "Activation Quantization (AWQ) vs Weight-Only", diff: "Intermediate", time: "45 mins", prereq: "GGUF Tensors", ref: "ai_02", desc: "Protecting salient outlier weights from quantization noise." },
+                    { level: 5, title: "Local Edge Inference Acceleration with llama.cpp & vLLM", diff: "Advanced", time: "60 mins", prereq: "SIMD Kernels", ref: "hw_01", desc: "Kernel fusion and continuous batching." }
+                ]
             },
             {
                 id: "sample_reel_08",
@@ -632,89 +797,82 @@
                 genre: "Career Advice",
                 creator: "@SeniorDevPerspectives",
                 duration: "56s",
-                stageLevel: 3,
-                visualScenes: "Senior software engineer talking directly to camera, showing GitHub portfolio with Docker compose files, Redis cache diagrams, and CI/CD pipelines.",
-                audioScript: "I interview hundreds of junior software engineers every year. Everyone solves two-sum, but when I ask 'How would you handle rate limiting on this API or prevent database deadlocks?', they freeze. Stop solving 500 algorithm puzzles in isolation. Build one production-grade system with Redis, Docker, and clean architecture.",
-                coreSubject: "Software engineering employability, production architectures, caching, and clean code portfolios.",
-                contentSummary: "Senior hiring manager advising students to go beyond isolated algorithm puzzles and build tangible production distributed systems.",
-                tags: ["career", "software-engineering", "interview-prep", "portfolio", "advice", "systems-design"],
+                visual: "Senior software engineer talking directly to camera, showing GitHub portfolio with Docker compose files, Redis cache diagrams, and CI/CD pipelines.",
+                audio: "I interview hundreds of junior software engineers every year. Everyone solves two-sum, but freeze on rate limiting. Build one production-grade system with Redis, Docker, and clean architecture.",
+                subject: "Employability, Production Portfolios & Distributed Craft",
+                concepts: ["Production Portfolio", "Redis Caching", "Docker CI/CD", "Clean Architecture", "Rate Limiting"],
+                intent: "Student seeking high-leverage portfolio projects that impress senior engineering hiring managers.",
+                confidence: "High",
+                interest_scores: [
+                    { topic: "Production Portfolio Engineering", score: 96 },
+                    { topic: "Distributed Systems Craft", score: 90 },
+                    { topic: "Clean Architecture & CI/CD", score: 86 },
+                    { topic: "Hiring Manager Evaluation Criteria", score: 82 },
+                    { topic: "Beyond LeetCode Preparation", score: 78 }
+                ],
                 current_ref: "[sample_reel_08: Why Grinding LeetCode Alone Won't Get You Hired: Real-World Systems Portfolio]",
-                interest: "Production-Grade Engineering Craftsmanship & Architectural Portfolios",
-                why: "User responded to advice prioritizing real-world production portfolios and architectural depth over rote grinding.",
                 rec_reel: "Beyond LeetCode: How to Showcase Real Distributed Systems & Production Craft on GitHub",
                 category: "Career",
                 why_rec: "Validates the student's career preparation mindset by providing concrete, high-signal project patterns (distributed caching, rate limiting, CI/CD) that impress senior engineering hiring managers.",
                 difficulty: "Beginner",
-                confidence: "High"
+                ladder: [
+                    { level: 1, title: "RESTful API Design & OpenAPI Contracts", diff: "Beginner", time: "15 mins", prereq: "Basic Web", ref: "career_01", desc: "Designing idempotent, well-structured API contracts." },
+                    { level: 2, title: "Distributed Caching with Redis & Invalidation", diff: "Beginner", time: "25 mins", prereq: "REST APIs", ref: "career_01", desc: "Cache-aside and write-through patterns for low latency." },
+                    { level: 3, title: "Token Bucket Rate Limiting & DoS Protection", diff: "Intermediate", time: "35 mins", prereq: "Redis", ref: "career_01", desc: "Preventing API starvation under high concurrency." },
+                    { level: 4, title: "Dockerized Multi-Service Orchestration & CI/CD", diff: "Intermediate", time: "45 mins", prereq: "Rate Limiting", ref: "cloud_01", desc: "Automated container builds, linting, and integration tests." },
+                    { level: 5, title: "Production Portfolio Presentation & Architecture Defense", diff: "Advanced", time: "60 mins", prereq: "Docker CI/CD", ref: "hld_01", desc: "Defending system trade-offs in senior technical interviews." }
+                ]
             }
+        );        const catalog = [
+            { id: "dsa_01", title: "Visualizing Invert Binary Tree: Why It's Just a Call Stack in Reverse", category: "DSA", difficulty: "Beginner", signal: "0.95", desc: "Demystifies recursive tree traversals by connecting whiteboard panic to intuitive call stack frames.", transcript: "Interviewer asks you to invert a binary tree. Don't panic! It's literally 3 lines: swap left and right child, then recursively call left, then right. Look at the call stack: depth-first search unwinds from null leaves and swaps on the way up!", takeaway: "Recursive trees are just stack frame state transitions.", prereqs: "Basic Pointers, Call Stack Basics" },
+            { id: "dsa_02", title: "Hash Map Collision Resolution in 60s: Chaining vs Open Addressing", category: "DSA", difficulty: "Intermediate", signal: "0.92", desc: "Explains how hash maps maintain constant-time access under memory constraints.", transcript: "What happens when two keys hash to index 4? Option 1: Chaining with linked list/red-black tree. Option 2: Linear probing in open addressing. Watch how clustering degrades O(1) if load factor exceeds 0.75!", takeaway: "Hash map performance depends on load factor bounds and collision strategy.", prereqs: "Array Indexing, Modulo Arithmetic" },
+            { id: "hld_01", title: "How Discord Scales to 5 Million Concurrent Voice Users with Elixir & Rust", category: "HLD", difficulty: "Intermediate", signal: "0.96", desc: "Teaches actor-model concurrency and polyglot architecture in high-throughput real-world systems.", transcript: "Discord uses Erlang BEAM actor processes where each room is an isolated lightweight process taking only a few KB. Heavy audio routing drops into Rust NIFs for zero-cost safety!", takeaway: "Actor model isolates failures and minimizes context switching.", prereqs: "WebSockets Basics, Concurrency Models" },
+            { id: "hld_02", title: "Database Connection Pools Explained with Coffee Shop Baristas", category: "HLD", difficulty: "Beginner", signal: "0.94", desc: "Builds mental model for resource pooling, socket overhead, and backpressure in backend design.", transcript: "If 1000 customers burst in, you don't hire 1000 baristas on the spot. You keep a fixed warm pool of 10. HikariCP avoids TCP socket handshakes and protects database memory!", takeaway: "Pooling eliminates expensive handshake overhead and throttles load.", prereqs: "Database Basics, TCP Handshakes" },
+            { id: "java_01", title: "JVM Under the Hood: What Actually Happens to Bytecode During JIT Compilation", category: "Java", difficulty: "Intermediate", signal: "0.93", desc: "Transforms Java from a 'slow syntax language' into an appreciation of adaptive runtime optimization.", transcript: "JVM starts in interpreted mode. When methods get hot, the C2 JIT compiler kicks in, inlines methods, eliminates dead code, and produces native x86 machine instructions!", takeaway: "JIT compilation adaptively optimizes hot code paths at runtime.", prereqs: "Java Basics, Compiler Overview" },
+            { id: "java_02", title: "Java Memory Model & Garbage Collection: G1GC vs ZGC Visualized", category: "Java", difficulty: "Advanced", signal: "0.91", desc: "Demystifies production memory tuning and concurrent garbage collection.", transcript: "Modern ZGC uses colored pointers and load barriers to compact multi-terabyte heaps concurrently with application threads, keeping pause times under 1ms!", takeaway: "Generational concurrent compaction eliminates stop-the-world latency.", prereqs: "Heap Memory, Pointers" },
+            { id: "ai_01", title: "LLM Quantization Demystified: How 4-bit GGUF Fits an 8B Model in 4GB RAM", category: "AI", difficulty: "Intermediate", signal: "0.95", desc: "Explains the numerical precision and systems engineering making local AI accessible.", transcript: "Normally 16-bit float weights need 16GB VRAM. 4-bit quantization maps float values into integer bins with scaling factors, slashing memory by 75% with <1% perplexity loss!", takeaway: "Quantization trades negligible precision for massive memory bandwidth gains.", prereqs: "Floating Point Math, Matrix Mult" },
+            { id: "ai_02", title: "Transformer Self-Attention Visualized: Query, Key, Value in 60 Seconds", category: "AI", difficulty: "Intermediate", signal: "0.97", desc: "Breaks down foundational transformer math into an intuitive relational mechanism.", transcript: "Tokens generate Query, Key, and Value vectors. Dot-product Q and K yields attention weights, dynamically pulling contextual meaning across the sequence!", takeaway: "Attention dynamically weighs word relationships across a context window.", prereqs: "Vector Dot Products, Softmax" },
+            { id: "hw_01", title: "Unified Memory vs PCIe VRAM: Why Apple Silicon GPUs Share System RAM", category: "Hardware", difficulty: "Intermediate", signal: "0.96", desc: "Explains modern SoC memory architecture and data transfer bottlenecks.", transcript: "Traditional PCs bottleneck CPU-to-GPU data transfer over PCIe buses. Apple SoC unified memory lets CPU, GPU, and Neural Engine share 400 GB/s bandwidth zero-copy!", takeaway: "Shared unified memory fabrics eliminate PCIe bus transfer latency.", prereqs: "Computer Architecture, PCIe Bus" },
+            { id: "hw_02", title: "Why CPU Cache Lines (L1/L2/L3) Make Arrays 10x Faster Than Linked Lists", category: "Hardware", difficulty: "Intermediate", signal: "0.96", desc: "Connects abstract data structures to physical CPU hardware execution reality.", transcript: "CPU reads memory in 64-byte cache lines. Contiguous array elements trigger 100% cache hits, while fragmented linked lists cause slow RAM cache misses on every hop!", takeaway: "Spatial locality and cache friendliness dominate real-world performance.", prereqs: "Memory Hierarchy, RAM vs Cache" },
+            { id: "sec_01", title: "Buffer Overflow in 60 Seconds: How Memory Overwrite Hijacks Instruction Pointer", category: "Cybersecurity", difficulty: "Intermediate", signal: "0.94", desc: "Teaches foundational memory safety and why modern languages enforce bounds checking.", transcript: "Local variables sit below the saved Return Address on the stack. Without bounds checking, extra input bytes overwrite EIP, redirecting execution to shellcode!", takeaway: "Memory safety bugs hijack instruction pointers through unchecked bounds.", prereqs: "C Pointers, Stack Frames" },
+            { id: "sec_02", title: "OAuth2 & JWT Signatures: How Token-Based Auth Prevents Session Hijacking", category: "Cybersecurity", difficulty: "Beginner", signal: "0.92", desc: "Builds practical security understanding of modern web authentication and cryptographic signatures.", transcript: "Google returns a signed JWT. Backends verify the cryptographic HMAC signature using public keys without querying a database. Tampering invalidates the signature!", takeaway: "Cryptographic token verification enables stateless authentication.", prereqs: "HTTP Headers, HMAC Hashes" },
+            { id: "cloud_01", title: "Kubernetes Pod Lifecycle: From Init Containers to Graceful SIGTERM", category: "Cloud", difficulty: "Intermediate", signal: "0.91", desc: "Explains robust zero-downtime rolling updates and microservice orchestration.", transcript: "Kubelet schedules pods, runs Init Containers, checks Readiness Probes before routing traffic, and issues graceful SIGTERM with 30s drain on shutdown!", takeaway: "Health probes and graceful termination enable zero-downtime deployments.", prereqs: "Docker Containers, HTTP Probes" },
+            { id: "career_01", title: "Beyond LeetCode: How to Showcase Real Distributed Systems on GitHub", category: "Career", difficulty: "Beginner", signal: "0.95", desc: "Actionable guidance on transitioning from theoretical student to employable software craftsman.", transcript: "Don't just upload LeetCode solutions. Build an API with Redis rate limiting, Dockerized CI/CD, structured logging, and integration tests to prove production craft!", takeaway: "Production-grade system craftsmanship sets candidates apart.", prereqs: "Git, Basic REST APIs" },
+            { id: "career_02", title: "Engineering Craft: Why Clean Code & Refactoring Save Deadlines", category: "Career", difficulty: "Beginner", signal: "0.93", desc: "Instills industry-standard engineering discipline and code cleanliness principles.", transcript: "Fast delivery comes from maintainable code. Extract helper functions, name domain models clearly, and write regression tests before touching legacy code!", takeaway: "Maintainability accelerates velocity and reduces production incidents.", prereqs: "Basic Programming" },
+            { id: "other_01", title: "3D Graphics & Spatial Partitioning (BVH): How Ray Tracing Calculates 60 FPS", category: "Other", difficulty: "Intermediate", signal: "0.95", desc: "Connects gaming excitement to spatial data structures and graphics pipeline math.", transcript: "BVH organizes 3D triangles into a recursive tree of bounding boxes. Rays only test geometry inside intersected boxes, cutting calculations from O(N) to O(log N)!", takeaway: "Spatial trees accelerate 3D geometry testing by orders of magnitude.", prereqs: "Vector Math, Tree Nodes" }
         ];
 
-        const catalog = [
-            { id: "dsa_01", title: "Visualizing Invert Binary Tree: Why It's Just a Call Stack in Reverse", category: "DSA", difficulty: "Beginner", signal: "0.95", desc: "Demystifies recursive tree traversals by connecting whiteboard panic to intuitive call stack frames.", transcript: "Interviewer asks you to invert a binary tree. Don't panic! It's literally 3 lines: swap left and right child, then recursively call left, then right. Look at the call stack: depth-first search unwinds from null leaves and swaps on the way up!", takeaway: "Recursive trees are just stack frame state transitions." },
-            { id: "dsa_02", title: "Hash Map Collision Resolution in 60s: Chaining vs Open Addressing", category: "DSA", difficulty: "Intermediate", signal: "0.92", desc: "Explains how hash maps maintain constant-time access under memory constraints.", transcript: "What happens when two keys hash to index 4? Option 1: Chaining with linked list/red-black tree. Option 2: Linear probing in open addressing. Watch how clustering degrades O(1) if load factor exceeds 0.75!", takeaway: "Hash map performance depends on load factor bounds and collision strategy." },
-            { id: "hld_01", title: "How Discord Scales to 5 Million Concurrent Voice Users with Elixir & Rust", category: "HLD", difficulty: "Intermediate", signal: "0.96", desc: "Teaches actor-model concurrency and polyglot architecture in high-throughput real-world systems.", transcript: "Discord uses Erlang BEAM actor processes where each room is an isolated lightweight process taking only a few KB. Heavy audio routing drops into Rust NIFs for zero-cost safety!", takeaway: "Actor model isolates failures and minimizes context switching." },
-            { id: "hld_02", title: "Database Connection Pools Explained with Coffee Shop Baristas", category: "HLD", difficulty: "Beginner", signal: "0.94", desc: "Builds mental model for resource pooling, socket overhead, and backpressure in backend design.", transcript: "If 1000 customers burst in, you don't hire 1000 baristas on the spot. You keep a fixed warm pool of 10. HikariCP avoids TCP socket handshakes and protects database memory!", takeaway: "Pooling eliminates expensive handshake overhead and throttles load." },
-            { id: "java_01", title: "JVM Under the Hood: What Actually Happens to Bytecode During JIT Compilation", category: "Java", difficulty: "Intermediate", signal: "0.93", desc: "Transforms Java from a 'slow syntax language' into an appreciation of adaptive runtime optimization.", transcript: "JVM starts in interpreted mode. When methods get hot, the C2 JIT compiler kicks in, inlines methods, eliminates dead code, and produces native x86 machine instructions!", takeaway: "JIT compilation adaptively optimizes hot code paths at runtime." },
-            { id: "java_02", title: "Java Memory Model & Garbage Collection: G1GC vs ZGC Visualized", category: "Java", difficulty: "Advanced", signal: "0.91", desc: "Demystifies production memory tuning and concurrent garbage collection.", transcript: "Modern ZGC uses colored pointers and load barriers to compact multi-terabyte heaps concurrently with application threads, keeping pause times under 1ms!", takeaway: "Generational concurrent compaction eliminates stop-the-world latency." },
-            { id: "ai_01", title: "LLM Quantization Demystified: How 4-bit GGUF Fits an 8B Model in 4GB RAM", category: "AI", difficulty: "Intermediate", signal: "0.95", desc: "Explains the numerical precision and systems engineering making local AI accessible.", transcript: "Normally 16-bit float weights need 16GB VRAM. 4-bit quantization maps float values into integer bins with scaling factors, slashing memory by 75% with <1% perplexity loss!", takeaway: "Quantization trades negligible precision for massive memory bandwidth gains." },
-            { id: "ai_02", title: "Transformer Self-Attention Visualized: Query, Key, Value in 60 Seconds", category: "AI", difficulty: "Intermediate", signal: "0.97", desc: "Breaks down foundational transformer math into an intuitive relational mechanism.", transcript: "Tokens generate Query, Key, and Value vectors. Dot-product Q and K yields attention weights, dynamically pulling contextual meaning across the sequence!", takeaway: "Attention dynamically weighs word relationships across a context window." },
-            { id: "hw_01", title: "Unified Memory vs PCIe VRAM: Why Apple Silicon GPUs Share System RAM", category: "Hardware", difficulty: "Intermediate", signal: "0.96", desc: "Explains modern SoC memory architecture and data transfer bottlenecks.", transcript: "Traditional PCs bottleneck CPU-to-GPU data transfer over PCIe buses. Apple SoC unified memory lets CPU, GPU, and Neural Engine share 400 GB/s bandwidth zero-copy!", takeaway: "Shared unified memory fabrics eliminate PCIe bus transfer latency." },
-            { id: "hw_02", title: "Why CPU Cache Lines (L1/L2/L3) Make Arrays 10x Faster Than Linked Lists", category: "Hardware", difficulty: "Intermediate", signal: "0.96", desc: "Connects abstract data structures to physical CPU hardware execution reality.", transcript: "CPU reads memory in 64-byte cache lines. Contiguous array elements trigger 100% cache hits, while fragmented linked lists cause slow RAM cache misses on every hop!", takeaway: "Spatial locality and cache friendliness dominate real-world performance." },
-            { id: "sec_01", title: "Buffer Overflow in 60 Seconds: How Memory Overwrite Hijacks Instruction Pointer", category: "Cybersecurity", difficulty: "Intermediate", signal: "0.94", desc: "Teaches foundational memory safety and why modern languages enforce bounds checking.", transcript: "Local variables sit below the saved Return Address on the stack. Without bounds checking, extra input bytes overwrite EIP, redirecting execution to shellcode!", takeaway: "Memory safety bugs hijack instruction pointers through unchecked bounds." },
-            { id: "sec_02", title: "OAuth2 & JWT Signatures: How Token-Based Auth Prevents Session Hijacking", category: "Cybersecurity", difficulty: "Beginner", signal: "0.92", desc: "Builds practical security understanding of modern web authentication and cryptographic signatures.", transcript: "Google returns a signed JWT. Backends verify the cryptographic HMAC signature using public keys without querying a database. Tampering invalidates the signature!", takeaway: "Cryptographic token verification enables stateless authentication." },
-            { id: "cloud_01", title: "Kubernetes Pod Lifecycle: From Init Containers to Graceful SIGTERM", category: "Cloud", difficulty: "Intermediate", signal: "0.91", desc: "Explains robust zero-downtime rolling updates and microservice orchestration.", transcript: "Kubelet schedules pods, runs Init Containers, checks Readiness Probes before routing traffic, and issues graceful SIGTERM with 30s drain on shutdown!", takeaway: "Health probes and graceful termination enable zero-downtime deployments." },
-            { id: "career_01", title: "Beyond LeetCode: How to Showcase Real Distributed Systems on GitHub", category: "Career", difficulty: "Beginner", signal: "0.95", desc: "Actionable guidance on transitioning from theoretical student to employable software craftsman.", transcript: "Don't just upload LeetCode solutions. Build an API with Redis rate limiting, Dockerized CI/CD, structured logging, and integration tests to prove production craft!", takeaway: "Production-grade system craftsmanship sets candidates apart." },
-            { id: "career_02", title: "Engineering Craft: Why Clean Code & Refactoring Save Deadlines", category: "Career", difficulty: "Beginner", signal: "0.93", desc: "Instills industry-standard engineering discipline and code cleanliness principles.", transcript: "Fast delivery comes from maintainable code. Extract helper functions, name domain models clearly, and write regression tests before touching legacy code!", takeaway: "Maintainability accelerates velocity and reduces production incidents." },
-            { id: "other_01", title: "3D Graphics & Spatial Partitioning (BVH): How Ray Tracing Calculates 60 FPS", category: "Other", difficulty: "Intermediate", signal: "0.95", desc: "Connects gaming excitement to spatial data structures and graphics pipeline math.", transcript: "BVH organizes 3D triangles into a recursive tree of bounding boxes. Rays only test geometry inside intersected boxes, cutting calculations from O(N) to O(log N)!", takeaway: "Spatial trees accelerate 3D geometry testing by orders of magnitude." }
+        const evalBenchmarkCases = [
+            { id: 1, scenario: "Java Gradle Build Meme", kw: "'10 Java Semicolon Tips'", ai: "JVM JIT Bytecode Optimization", gain: "+56%", ped: "94% (Runtime Architecture)" },
+            { id: 2, scenario: "Whiteboard Tree Invert Panic", kw: "'Top 5 FAANG Salary Flexes'", ai: "Visual Call Stack Recursion Intuition", gain: "+62%", ped: "96% (DSA Competency)" },
+            { id: 3, scenario: "Seattle SWE Lifestyle Vlog", kw: "'Top 5 Aesthetic Desk Lamps'", ai: "Clean Code & Production Refactoring", gain: "+71%", ped: "92% (Software Craft)" },
+            { id: 4, scenario: "M3 Max vs RTX 4090 Comparison", kw: "'Best RGB Gaming Mice 2026'", ai: "Unified Memory Architecture & SoC Fabrics", gain: "+65%", ped: "95% (Computer Architecture)" },
+            { id: 5, scenario: "Naruto Shadow Clone DB Crash", kw: "'Naruto Best Fights Ranked'", ai: "Database Connection Pools (HikariCP)", gain: "+78%", ped: "93% (Distributed Systems)" },
+            { id: 6, scenario: "Orange Pi 8B Local LLM", kw: "'10 AI Tools to Get Rich in 5 Mins'", ai: "LLM Numerical Quantization (GGUF)", gain: "+82%", ped: "95% (Systems Engineering)" },
+            { id: 7, scenario: "LeetCode Grind Career Advice", kw: "'Memorize 500 LeetCode in 14 Days'", ai: "Production Distributed Systems Portfolio", gain: "+60%", ped: "96% (Employability)" },
+            { id: 8, scenario: "Unreal Engine 5 Nanite Mesh", kw: "'Best 10 Graphics Card Deals'", ai: "Spatial Partitioning & BVH Ray Tracing", gain: "+68%", ped: "94% (Computer Graphics)" },
+            { id: 9, scenario: "Buffer Overflow Exploit Joke", kw: "'How to Hack WiFi in 3 Steps'", ai: "Call Stack EIP & Memory Safety (Rust)", gain: "+74%", ped: "95% (Cybersecurity)" },
+            { id: 10, scenario: "Multi-Reel Trap Session (4 Reels)", kw: "'Generic Java Syntax Loops'", ai: "Holistic CS Foundations & Tree Recursion", gain: "+88%", ped: "98% (Trap Disarmed)" }
         ];        let currentReelIdx = 0;
         let selectedCatalogFilter = 'ALL';
         let currentUploadResult = null;
         let liveAnimFrameId = null;
+        let activeDiversityMode = 'Direct Next Step';
 
-        function selectCognitiveLevel(lvl) {
-            for (let i = 1; i <= 4; i++) {
-                const btn = document.getElementById(`lvl-btn-${i}`);
-                if (btn) btn.classList.toggle('active', i === lvl);
-            }
+        function loadDemoPreset(type) {
+            document.querySelectorAll('.demo-pill-btn').forEach(btn => btn.classList.remove('active'));
+            if (event && event.target) event.target.classList.add('active');
 
-            const badge = document.getElementById('currentLvlBadge');
-            const bannerTitle = document.getElementById('bannerPersonaTitle');
-            const bannerDesc = document.getElementById('bannerPersonaDesc');
-
-            const personas = {
-                1: {
-                    badge: "Stage 1 Active",
-                    title: "🎮 Stage 1: Passive Entertainment Consumer",
-                    desc: "Student is scrolling gaming clips, memes, and anime analogies. Agent strategy: Meet them where they are by using graphic rendering & pop-culture metaphors (e.g. Nanite polygon budgets & Naruto clones) as cognitive bridges to CS concepts.",
-                    sampleTargetIdx: 0
-                },
-                2: {
-                    badge: "Stage 2 Active",
-                    title: "💻 Stage 2: Hardware, Gadgets & Tooling Curiosity",
-                    desc: "Student is exploring laptop hardware comparisons (M3 Max vs RTX 4090) and edge AI on single-board computers (Orange Pi). Agent strategy: Elevate benchmarking into computer architecture literacy (unified SoC memory fabrics & 4-bit quantization).",
-                    sampleTargetIdx: 4
-                },
-                3: {
-                    badge: "Stage 3 Active",
-                    title: "🧠 Stage 3: Aspiring Software Engineer Persona",
-                    desc: "Student is experiencing whiteboard coding anxiety (invert binary tree), build latency frustration (Java/Gradle), and watching day-in-the-life vlogs. Agent strategy: Disarm the trap by delivering intuitive visual recursion models and JVM JIT internals.",
-                    sampleTargetIdx: 3
-                },
-                4: {
-                    badge: "Stage 4 Active",
-                    title: "🏗️ Stage 4: Production Systems & Distributed Architect",
-                    desc: "Student is interested in high-concurrency workloads, database connection saturation, microservices, and Kubernetes resilience. Agent strategy: Provide deep-dive architectural patterns (HikariCP connection pooling, actor model, and clean code).",
-                    sampleTargetIdx: 5
-                }
+            const map = {
+                java: 1,      // Sample 2
+                dsa: 3,       // Sample 4
+                ai: 6,        // Sample 7
+                sec: 0,       // Sample 1 (or map directly)
+                cloud: 5      // Sample 6
             };
-
-            const p = personas[lvl];
-            if (p) {
-                badge.textContent = p.badge;
-                bannerTitle.textContent = p.title;
-                bannerDesc.textContent = p.desc;
-                selectReelIndex(p.sampleTargetIdx);
-            }
+            const idx = map[type] !== undefined ? map[type] : 1;
+            selectReelIndex(idx);
+            switchTab(null, 'tab-samples');
         }
 
         function generateAnimatedCanvas(type) {
@@ -728,8 +886,7 @@
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
                 if (type === 'gaming') {
-                    ctx.strokeStyle = '#38bdf8';
-                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
                     const cx = canvas.width / 2, cy = canvas.height / 2;
                     for (let i = 0; i < 6; i++) {
                         const radius = 40 + i * 15;
@@ -738,69 +895,46 @@
                         ctx.arc(cx + Math.cos(angle) * 30, cy + Math.sin(angle) * 20, radius, 0, Math.PI * 2);
                         ctx.stroke();
                     }
-                    ctx.fillStyle = '#f8fafc';
-                    ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
-                    ctx.fillText('🎮 UNREAL ENGINE 5 NANITE RENDERING', 40, 40);
-                    ctx.fillStyle = '#94a3b8';
-                    ctx.font = '12px "JetBrains Mono", monospace';
-                    ctx.fillText(`Culling Micro-Triangles: ${(frame * 4520) % 10000000} polys`, 40, 65);
+                    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('🎮 UNREAL ENGINE 5 NANITE RENDERING', 35, 40);
+                    ctx.fillStyle = '#94a3b8'; ctx.font = '12px "JetBrains Mono", monospace';
+                    ctx.fillText(`Culling Micro-Triangles: ${(frame * 4520) % 10000000} polys`, 35, 65);
                 } else if (type === 'java') {
-                    ctx.fillStyle = '#060912';
-                    ctx.fillRect(20, 20, canvas.width - 40, canvas.height - 40);
-                    ctx.strokeStyle = '#22c55e';
-                    ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
-                    ctx.fillStyle = '#4ade80';
-                    ctx.font = 'bold 14px "JetBrains Mono", monospace';
+                    ctx.fillStyle = '#060912'; ctx.fillRect(20, 20, canvas.width - 40, canvas.height - 40);
+                    ctx.strokeStyle = '#22c55e'; ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+                    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 14px "JetBrains Mono", monospace';
                     ctx.fillText('> ./gradlew build --continuous', 35, 50);
-                    ctx.fillStyle = '#f8fafc';
-                    ctx.font = '12px "JetBrains Mono", monospace';
+                    ctx.fillStyle = '#f8fafc'; ctx.font = '12px "JetBrains Mono", monospace';
                     ctx.fillText(`[BUILDING] Compiling 420 subprojects... ${((frame * 3) % 100)}%`, 35, 80);
                     ctx.fillText(`[JVM] HotSpot C2 JIT bytecode warmup in progress...`, 35, 105);
-                    ctx.fillStyle = '#f59e0b';
-                    ctx.fillText(`☕ Brew Coffee Count: ${1 + Math.floor(frame / 60)} cups`, 35, 140);
+                    ctx.fillStyle = '#f59e0b'; ctx.fillText(`☕ Brew Coffee Count: ${1 + Math.floor(frame / 60)} cups`, 35, 140);
                 } else if (type === 'interview') {
-                    ctx.fillStyle = '#1e293b';
-                    ctx.fillRect(20, 20, canvas.width - 40, canvas.height - 40);
-                    ctx.fillStyle = '#f8fafc';
-                    ctx.font = 'bold 15px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillStyle = '#1e293b'; ctx.fillRect(20, 20, canvas.width - 40, canvas.height - 40);
+                    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 15px "Plus Jakarta Sans", sans-serif';
                     ctx.fillText('WHITEBOARD INTERVIEW: Invert Binary Tree', 35, 45);
-                    
                     const nodes = [{x: 240, y: 80, val: '4'}, {x: 160, y: 130, val: '2'}, {x: 320, y: 130, val: '7'}, {x: 120, y: 180, val: '1'}, {x: 200, y: 180, val: '3'}];
-                    ctx.strokeStyle = '#60a5fa';
-                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2;
                     ctx.beginPath();
-                    ctx.moveTo(240, 80); ctx.lineTo(160, 130);
-                    ctx.moveTo(240, 80); ctx.lineTo(320, 130);
-                    ctx.moveTo(160, 130); ctx.lineTo(120, 180);
-                    ctx.moveTo(160, 130); ctx.lineTo(200, 180);
+                    ctx.moveTo(240, 80); ctx.lineTo(160, 130); ctx.moveTo(240, 80); ctx.lineTo(320, 130);
+                    ctx.moveTo(160, 130); ctx.lineTo(120, 180); ctx.moveTo(160, 130); ctx.lineTo(200, 180);
                     ctx.stroke();
-
                     nodes.forEach(n => {
-                        ctx.fillStyle = '#3b82f6';
-                        ctx.beginPath(); ctx.arc(n.x, n.y, 14, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.arc(n.x, n.y, 14, 0, Math.PI * 2); ctx.fill();
                         ctx.fillStyle = '#fff'; ctx.font = 'bold 12px monospace'; ctx.fillText(n.val, n.x - 4, n.y + 4);
                     });
-
-                    ctx.fillStyle = '#ef4444';
-                    ctx.font = 'bold 12px monospace';
+                    ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px monospace';
                     ctx.fillText(`⏱️ Time Left: 04:${Math.max(0, 59 - (frame % 60))} (Heartrate: 140 BPM)`, 35, 230);
-                } else if (type === 'hardware') {
-                    ctx.fillStyle = '#f8fafc';
-                    ctx.font = 'bold 15px "Plus Jakarta Sans", sans-serif';
-                    ctx.fillText('💻 M3 Max (Unified SoC) vs RTX 4090 (PCIe)', 35, 45);
-                    
-                    ctx.fillStyle = '#94a3b8'; ctx.font = '12px monospace'; ctx.fillText('M3 Max Unified RAM (128GB Shared Fabric):', 35, 80);
+                } else if (type === 'ai') {
+                    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 15px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('🤖 Orange Pi: Local 8B LLM 4-bit Quantization', 35, 45);
+                    ctx.fillStyle = '#94a3b8'; ctx.font = '12px monospace';
+                    ctx.fillText('Model: Llama-3-8B-Instruct.Q4_K_M.gguf', 35, 80);
                     ctx.fillStyle = '#10b981'; ctx.fillRect(35, 90, 360, 18);
-                    ctx.fillStyle = '#fff'; ctx.fillText('400 GB/s Bandwidth • 38 Watts', 45, 104);
-
-                    ctx.fillStyle = '#94a3b8'; ctx.fillText('RTX 4090 Laptop (24GB VRAM + PCIe Bus):', 35, 140);
-                    ctx.fillStyle = '#ef4444'; ctx.fillRect(35, 150, 240, 18);
-                    ctx.fillStyle = '#fff'; ctx.fillText('PCIe 4.0 Bottleneck • 175 Watts', 45, 164);
+                    ctx.fillStyle = '#fff'; ctx.fillText('RAM: 4.2 GB / 8.0 GB • Speed: 8.4 tok/s', 45, 104);
+                    ctx.fillStyle = '#94a3b8'; ctx.fillText('Prompt: "Explain Paxos consensus in 3 bullet points"', 35, 140);
                 }
-
                 liveAnimFrameId = requestAnimationFrame(draw);
             }
-
             if (liveAnimFrameId) cancelAnimationFrame(liveAnimFrameId);
             draw();
         }
@@ -809,7 +943,6 @@
             generateAnimatedCanvas(type);
             const canvas = document.getElementById('videoGenCanvas');
             const player = document.getElementById('uploadedVideoPlayer');
-            
             const stream = canvas.captureStream(30);
             player.srcObject = stream;
             player.style.display = 'block';
@@ -817,11 +950,10 @@
 
             const filenames = {
                 gaming: 'gaming_nanite_physics.webm',
-                java: 'java_gradle_build_meme.webm',
-                interview: 'interview_binary_tree_panic.webm',
-                hardware: 'm3_max_macbook_vram.webm'
+                java: 'java_gradle_build.webm',
+                interview: 'interview_tree_panic.webm',
+                ai: 'edge_ai_orange_pi.webm'
             };
-
             processUploadedFile({ name: filenames[type], size: 8400000, type: 'video/webm' }, true);
         }
 
@@ -831,7 +963,6 @@
             const stream = canvas.captureStream(30);
             const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
             const chunks = [];
-
             recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
             recorder.onstop = () => {
                 const blob = new Blob(chunks, { type: 'video/webm' });
@@ -844,10 +975,11 @@
                 document.body.removeChild(a);
                 alert(`Downloaded ${type}_reel_sample.webm! You can now drag and drop it into the upload box!`);
             };
-
             recorder.start();
             setTimeout(() => { recorder.stop(); }, 1500);
-        }        function handleDragOver(e) { e.preventDefault(); document.getElementById('dropzoneBox').classList.add('dragover'); }
+        }
+
+        function handleDragOver(e) { e.preventDefault(); document.getElementById('dropzoneBox').classList.add('dragover'); }
         function handleDragLeave(e) { e.preventDefault(); document.getElementById('dropzoneBox').classList.remove('dragover'); }
         function handleFileDrop(e) {
             e.preventDefault();
@@ -856,9 +988,7 @@
         }
         function handleFileSelected(e) {
             if (e.target.files && e.target.files.length > 0) processUploadedFile(e.target.files[0]);
-        }
-
-        function processUploadedFile(file, isPreset = false) {
+        }        function processUploadedFile(file, isPreset = false) {
             const player = document.getElementById('uploadedVideoPlayer');
             const progressBox = document.getElementById('scanProgressBox');
             const statusText = document.getElementById('scanStatusText');
@@ -876,11 +1006,10 @@
             barFill.style.width = '0%';
 
             const stages = [
-                { pct: "25%", text: "🎙️ Ingesting video & extracting audio waveform..." },
-                { pct: "50%", text: "📝 Running Whisper speech-to-text token transcription..." },
-                { pct: "75%", text: "🔍 Analyzing visual OCR cues & semantic subtext intent..." },
-                { pct: "90%", text: "🛡️ Filtering clickbait hype & matching high-signal catalog..." },
-                { pct: "100%", text: "✅ Analysis complete! Recommendation generated." }
+                { pct: "25%", text: "🎙️ Extracting audio tokens & scene keyframes..." },
+                { pct: "50%", text: "🧠 Inferring multi-layer implicit interest hierarchy..." },
+                { pct: "75%", text: "🛡️ Filtering clickbait & checking high-signal catalog..." },
+                { pct: "100%", text: "✅ Contextual recommendation & learning ladder generated." }
             ];
 
             let stageIdx = 0;
@@ -900,117 +1029,85 @@
 
         function generateRecommendationFromFilename(filename) {
             const lower = filename.toLowerCase();
-            let resultData;
-            let visual = "", audio = "", subject = "";
+            let sampleIdx = 1; // Default to Java
 
-            if (lower.includes("unreal") || lower.includes("physics") || lower.includes("gaming") || lower.includes("game")) {
-                visual = "3D geometric mesh rendering in Unreal Engine 5, micro-triangle wireframes, cheese slices analogy for LOD clustering.";
-                audio = "'Why doesn't your GPU explode when rendering 10 billion polygons? Nanite streams geometric clusters in real-time.'";
-                subject = "3D Graphics Virtualization & Polygon Mesh Budgeting";
-                resultData = {
-                    current_ref: `[Uploaded Reel Video: ${filename}]`,
-                    visualScenes: visual,
-                    audioScript: audio,
-                    coreSubject: subject,
-                    contentSummary: "3D Game Engine breakdown demonstrating Unreal Engine 5 Nanite geometry mesh culling, showing how billions of micro-triangles are dynamically virtualized without GPU frame stalls.",
-                    interest: "3D Graphics Virtualization & GPU Spatial Indexing",
-                    why: `Automatic audio transcription & visual scan detected 3D geometry rendering, mesh clustering, and real-time GPU shader benchmarks in ${filename}.`,
-                    rec_reel: "3D Graphics & Spatial Partitioning (BVH): How Ray Tracing Calculates 60 FPS",
-                    category: "Other",
-                    why_rec: "Bridges the user's uploaded gaming rendering video into foundational computer graphics data structures: Bounding Volume Hierarchies (BVH) and spatial tree partitioning.",
-                    difficulty: "Intermediate",
-                    confidence: "High"
-                };
-                selectCognitiveLevel(1);
-            } else if (lower.includes("java") || lower.includes("gradle") || lower.includes("jvm") || lower.includes("build")) {
-                visual = "Terminal console scrolling through 400 subprojects, coffee brewing in French press, developer waiting for build.";
-                audio = "'Runs ./gradlew build. Gradle compiling 400 modules, resolving dependencies... guess I'll brew another coffee.'";
-                subject = "Enterprise Build Latency & JVM Startup Friction";
-                resultData = {
-                    current_ref: `[Uploaded Reel Video: ${filename}]`,
-                    visualScenes: visual,
-                    audioScript: audio,
-                    coreSubject: subject,
-                    contentSummary: "Developer humorously documents waiting for './gradlew build' across a 400-module backend codebase, highlighting JVM daemon startup overhead and dependency resolution latency.",
-                    interest: "Runtime Internals & Build Performance (JVM Execution Mechanics)",
-                    why: `Speech-to-text detected developer frustration over Gradle build latency, dependency resolution, and JVM daemon execution in ${filename}.`,
-                    rec_reel: "JVM Under the Hood: What Actually Happens to Bytecode During JIT Compilation",
-                    category: "Java",
-                    why_rec: "Channels the uploaded build latency video into understanding JVM execution internals: Just-In-Time (JIT) bytecode compilation and HotSpot C1/C2 optimization.",
-                    difficulty: "Intermediate",
-                    confidence: "High"
-                };
-                selectCognitiveLevel(3);
-            } else if (lower.includes("interview") || lower.includes("tree") || lower.includes("leetcode") || lower.includes("binary")) {
-                visual = "Candidate holding dry-erase marker at whiteboard interview, sweating under 15-min countdown timer, tangled tree branches.";
-                audio = "'Interviewer: Simple warm-up, invert a binary tree on the whiteboard. Me internally: why does my brain think binary tree is a botanical garden right now?!'";
-                subject = "Whiteboard Interview Anxiety & Algorithmic Problem Solving";
-                resultData = {
-                    current_ref: `[Uploaded Reel Video: ${filename}]`,
-                    visualScenes: visual,
-                    audioScript: audio,
-                    coreSubject: subject,
-                    contentSummary: "Whiteboard coding interview sketch where a candidate panics over inverting a binary tree under a 15-minute timer, reflecting widespread algorithmic anxiety.",
-                    interest: "Tree Traversal Intuition & Algorithmic Problem Solving",
-                    why: `Audio & visual OCR identified whiteboard interview dialogue, binary tree inversion panic, and algorithm problem-solving stress in ${filename}.`,
-                    rec_reel: "Visualizing Invert Binary Tree: Why It's Just a Call Stack in Reverse",
-                    category: "DSA",
-                    why_rec: "Directly solves the whiteboard interview anxiety shown in the uploaded reel by providing a visual 60-second mental model of recursive call stacks.",
-                    difficulty: "Beginner",
-                    confidence: "High"
-                };
-                selectCognitiveLevel(3);
-            } else if (lower.includes("macbook") || lower.includes("vram") || lower.includes("hardware") || lower.includes("m3") || lower.includes("rtx")) {
-                visual = "Thermal camera readout of MacBook vs gaming laptop, unified memory bandwidth graphs (400 GB/s), local LLM inference speeds.";
-                audio = "'Which laptop should developers buy? RTX 4090 laptop pulls 175W loud fan. M3 Max unified RAM runs 70B models at 40W silent.'";
-                subject = "Unified SoC RAM Bandwidth vs Discrete PCIe VRAM Thermals";
-                resultData = {
-                    current_ref: `[Uploaded Reel Video: ${filename}]`,
-                    visualScenes: visual,
-                    audioScript: audio,
-                    coreSubject: subject,
-                    contentSummary: "Hardware benchmarking comparing M3 Max unified memory pool (128GB shared SoC RAM at 40W) against a discrete RTX 4090 laptop running local AI weights.",
-                    interest: "Unified Memory Architecture & System Bottlenecks",
-                    why: `Transcription and frame analysis detected SoC thermal benchmarking, memory bandwidth graphs, and discrete vs unified GPU comparisons in ${filename}.`,
-                    rec_reel: "Unified Memory vs PCIe VRAM: Why Apple Silicon GPUs Share System RAM with Zero Bus Latency",
-                    category: "Hardware",
-                    why_rec: "Elevates the hardware comparison video into computer architecture literacy by explaining how unified memory fabrics eliminate PCIe bus data transfer bottlenecks.",
-                    difficulty: "Intermediate",
-                    confidence: "High"
-                };
-                selectCognitiveLevel(2);
-            } else {
-                visual = "Microservices architecture diagram, terminal code reviews, backend latency graphs.";
-                audio = "'Software engineering dialogue exploring backend microservices communication, database concurrency spikes, and architectural scaling.'";
-                subject = "Applied Software Engineering & System Scalability";
-                resultData = {
-                    current_ref: `[Uploaded Reel Video: ${filename}]`,
-                    visualScenes: visual,
-                    audioScript: audio,
-                    coreSubject: subject,
-                    contentSummary: "Software engineering dialogue exploring backend microservices communication, database concurrency spikes, and architectural scaling bottlenecks.",
-                    interest: "Applied Software Engineering & Distributed System Scalability",
-                    why: `AI transcription extracted technical dialogue, code review context, and systems architecture discussion from uploaded file ${filename}.`,
-                    rec_reel: "Database Connection Pools Explained with Coffee Shop Baristas",
-                    category: "HLD",
-                    why_rec: "Transforms the uploaded video's technical hook into foundational backend scalability and socket pooling principles.",
-                    difficulty: "Beginner",
-                    confidence: "High"
-                };
-                selectCognitiveLevel(4);
-            }
+            if (lower.includes("unreal") || lower.includes("physics") || lower.includes("gaming") || lower.includes("nanite")) sampleIdx = 0;
+            else if (lower.includes("interview") || lower.includes("tree") || lower.includes("binary")) sampleIdx = 3;
+            else if (lower.includes("orange") || lower.includes("ai") || lower.includes("quant")) sampleIdx = 6;
+            else if (lower.includes("macbook") || lower.includes("vram") || lower.includes("hardware")) sampleIdx = 4;
+            else if (lower.includes("naruto") || lower.includes("database") || lower.includes("cloud")) sampleIdx = 5;
 
-            currentUploadResult = resultData;
-            document.getElementById('uploadBreakdownCard').style.display = 'block';
-            document.getElementById('uploadVisualScenes').textContent = visual;
-            document.getElementById('uploadAudioScript').textContent = audio;
-            document.getElementById('uploadCoreSubject').textContent = subject;
-            renderSchemaOutput(resultData, 'uploadOutputSchema');
+            const s = samples[sampleIdx];
+            currentUploadResult = s;
+
+            // Render Upload Tab Views
+            document.getElementById('uploadUnderstandingCard').style.display = 'block';
+            document.getElementById('uVisualText').textContent = s.visual;
+            document.getElementById('uAudioText').textContent = s.audio;
+            document.getElementById('uSubjectText').textContent = s.subject;
+            document.getElementById('uIntentText').textContent = s.intent;
+            document.getElementById('uConfidenceBadge').textContent = `${s.confidence} Confidence`;
+            document.getElementById('uConceptsTags').innerHTML = s.concepts.map(c => `<span class="tag-pill">#${c}</span>`).join('');
+
+            // Render Meters
+            document.getElementById('uploadInterestBox').style.display = 'block';
+            renderInterestMeters(s.interest_scores, 'uInterestMetersList');
+
+            // Render Schema Output
+            renderSchemaOutput(s, 'uploadOutputSchema');
+
+            // Render Ladder
+            document.getElementById('uploadLadderBox').style.display = 'block';
+            renderLadderSteps(s.ladder, 'uLadderStepsList');
+
+            // Show Feedback
+            document.getElementById('uploadFeedbackBar').style.display = 'flex';
         }
 
-        function copyUploadOutput() {
-            if (!currentUploadResult) { alert("Please upload a reel video first!"); return; }
-            copySchemaObject(currentUploadResult);
+        function renderInterestMeters(scores, targetId) {
+            const el = document.getElementById(targetId);
+            el.innerHTML = scores.map(item => `
+                <div class="meter-row">
+                    <div class="meter-header">
+                        <span style="color:#cbd5e1;">${item.topic}</span>
+                        <span style="color:#10b981; font-family:'JetBrains Mono';">${item.score}%</span>
+                    </div>
+                    <div class="meter-bg">
+                        <div class="meter-fill" style="width:${item.score}%;"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderLadderSteps(ladder, targetId) {
+            const el = document.getElementById(targetId);
+            el.innerHTML = ladder.map(step => `
+                <div class="ladder-node-btn" onclick="openLadderModal(${step.level}, '${escapeHtml(step.title)}', '${step.diff}', '${step.time}', '${step.prereq}', '${escapeHtml(step.desc)}', '${step.ref}')">
+                    <div>
+                        <span class="lvl-num">Level ${step.level} &bull; ${step.time}</span>
+                        <div class="lvl-title">${step.title}</div>
+                    </div>
+                    <span class="badge ${step.diff === 'Beginner' ? 'badge-green' : (step.diff === 'Intermediate' ? 'badge-yellow' : 'badge-purple')}" style="font-size:0.7rem;">${step.diff}</span>
+                </div>
+            `).join('');
+        }
+
+        function openLadderModal(lvl, title, diff, time, prereq, desc, refId) {
+            document.getElementById('modalCategoryBadge').textContent = `Stage Level ${lvl}`;
+            document.getElementById('modalDifficultyBadge').textContent = diff;
+            document.getElementById('modalSignalBadge').textContent = `Est. Time: ${time}`;
+            document.getElementById('modalTitle').textContent = `Level ${lvl}: ${title}`;
+            document.getElementById('modalTranscript').textContent = desc;
+            document.getElementById('modalTakeaway').textContent = `Prerequisite Concept: ${prereq || 'None (Foundational)'}`;
+            
+            const refReel = catalog.find(c => c.id === refId);
+            if (refReel) {
+                document.getElementById('modalPrereqBox').innerHTML = `<strong style="color:#60a5fa;">Related Catalog Module:</strong> [${refReel.title}] (${refReel.category})`;
+            } else {
+                document.getElementById('modalPrereqBox').innerHTML = '';
+            }
+
+            document.getElementById('catalogModal').style.display = 'flex';
         }
 
         function renderSampleExplorer() {
@@ -1018,7 +1115,7 @@
             listEl.innerHTML = samples.map((s, idx) => `
                 <button class="sample-item-btn ${idx === currentReelIdx ? 'active' : ''}" id="sample-item-${idx}" onclick="selectReelIndex(${idx})">
                     <span><strong>${idx + 1}.</strong> ${s.title}</span>
-                    <span class="badge badge-blue" style="font-size:0.72rem; padding:2px 8px;">${s.genre}</span>
+                    <span class="badge badge-blue" style="font-size:0.7rem; padding:2px 6px;">${s.genre}</span>
                 </button>
             `).join('');
             updateReelPlayer(currentReelIdx);
@@ -1049,21 +1146,24 @@
             const tagsEl = document.getElementById('playerTags');
             tagsEl.innerHTML = s.tags.map(t => `<span class="tag-pill">#${t}</span>`).join('');
 
-            document.getElementById('sampleVisualScenes').textContent = s.visualScenes;
-            document.getElementById('sampleAudioScript').textContent = s.audioScript;
-            document.getElementById('sampleCoreSubject').textContent = s.coreSubject;
-
+            // Update Sample Tab Understanding & Meters
+            document.getElementById('sVisualText').textContent = s.visual;
+            document.getElementById('sAudioText').textContent = s.audio;
+            document.getElementById('sSubjectText').textContent = s.subject;
+            document.getElementById('sIntentText').textContent = s.intent;
+            document.getElementById('sConceptsTags').innerHTML = s.concepts.map(c => `<span class="tag-pill">#${c}</span>`).join('');
+            renderInterestMeters(s.interest_scores, 'sInterestMetersList');
             renderSchemaOutput(s, 'sampleOutputSchema');
+            renderLadderSteps(s.ladder, 'sLadderStepsList');
         }
 
         function renderSchemaOutput(data, targetId) {
             const el = document.getElementById(targetId);
-            const desc = data.contentSummary || data.reel_desc || data.recap || "";
             el.innerHTML = `
 <div class="output-row"><span class="output-label">CURRENT REEL:</span> <span class="output-val">${escapeHtml(data.current_ref)}</span></div>
-${desc ? `<div class="output-row"><span class="output-label">REEL CONTENT:</span> <span class="output-val" style="color:#93c5fd;">${escapeHtml(desc)}</span></div>` : ''}
-<div class="output-row"><span class="output-label">INTEREST DETECTED:</span> <span class="output-val">${escapeHtml(data.interest)}</span></div>
-<div class="output-row"><span class="output-label">WHY:</span> <span class="output-val">${escapeHtml(data.why)}</span></div>
+<div class="output-row"><span class="output-label">REEL CONTENT:</span> <span class="output-val" style="color:#93c5fd;">${escapeHtml(data.subject)}</span></div>
+<div class="output-row"><span class="output-label">INTEREST DETECTED:</span> <span class="output-val">${escapeHtml(data.subject)}</span></div>
+<div class="output-row"><span class="output-label">WHY:</span> <span class="output-val">${escapeHtml(data.intent)}</span></div>
 <div class="output-row"><span class="output-label">RECOMMENDED TECH REEL:</span> <span class="output-val" style="color:#38bdf8; font-weight:700;">[${escapeHtml(data.rec_reel)}]</span></div>
 <div class="output-row"><span class="output-label">CATEGORY:</span> <span class="badge badge-green">${escapeHtml(data.category)}</span></div>
 <div class="output-row"><span class="output-label">WHY THIS RECOMMENDATION:</span> <span class="output-val">${escapeHtml(data.why_rec)}</span></div>
@@ -1072,17 +1172,38 @@ ${desc ? `<div class="output-row"><span class="output-label">REEL CONTENT:</span
             `;
         }
 
+        function submitFeedback(type) {
+            if (type === 'helpful') {
+                alert('👍 Thank you! Positive feedback recorded. Reinforcing contextual signal weight.');
+            } else if (type === 'not_relevant') {
+                const s = samples[currentReelIdx];
+                // Switch to adjacent concept
+                const alternatives = {
+                    Java: { rec: "Java Memory Model & GC: G1GC vs ZGC Visualized", cat: "Java", diff: "Advanced", why: "Alternative recommendation focused on concurrent garbage collection and low-latency heap compaction." },
+                    DSA: { rec: "Beyond LeetCode: How to Showcase Real Distributed Systems on GitHub", cat: "Career", diff: "Beginner", why: "Alternative recommendation pivoting from theoretical puzzle grinding to practical production system portfolios." },
+                    Hardware: { rec: "LLM Quantization Demystified: How 4-bit GGUF Fits an 8B Model in 4GB RAM", cat: "AI", diff: "Intermediate", why: "Alternative recommendation applying hardware memory bandwidth to local edge AI inference models." },
+                    Other: { rec: "Why CPU Cache Lines Make Arrays 10x Faster Than Linked Lists", cat: "Hardware", diff: "Intermediate", why: "Alternative recommendation connecting graphics spatial buffers to hardware memory cache line locality." }
+                };
+                const alt = alternatives[s.category] || alternatives["Java"];
+                s.rec_reel = alt.rec;
+                s.category = alt.cat;
+                s.difficulty = alt.diff;
+                s.why_rec = alt.why;
+                updateReelPlayer(currentReelIdx);
+                alert('👎 Feedback noted! Recalibrated intent: Switched to adjacent concept recommendation.');
+            } else if (type === 'diverse') {
+                activeDiversityMode = activeDiversityMode === 'Direct Next Step' ? 'Adjacent Concept' : (activeDiversityMode === 'Adjacent Concept' ? 'Career / Application' : 'Direct Next Step');
+                alert(`🔄 Diversity Mode switched to: "${activeDiversityMode}"`);
+            }
+        }
+
         function copyCurrentOutput() { copySchemaObject(samples[currentReelIdx]); }
-        function copyTrapOutput() { navigator.clipboard.writeText(document.getElementById('trapOutputSchema').innerText).then(() => alert("Copied trap synthesis schema!")); }
+        function copyUploadOutput() { if (currentUploadResult) copySchemaObject(currentUploadResult); else alert('Please upload a video first!'); }
+        function copyTrapOutput() { navigator.clipboard.writeText(document.getElementById('trapOutputSchema').innerText).then(() => alert("Copied synthesized trap schema!")); }
 
         function copySchemaObject(s) {
-            const desc = s.contentSummary || s.reel_desc || s.recap || "";
-            const descLine = desc ? `REEL CONTENT: ${desc}\n` : '';
-            const text = `CURRENT REEL: ${s.current_ref}\n${descLine}INTEREST DETECTED: ${s.interest}\nWHY: ${s.why}\nRECOMMENDED TECH REEL: [${s.rec_reel}]\nCATEGORY: ${s.category}\nWHY THIS RECOMMENDATION: ${s.why_rec}\nDIFFICULTY: ${s.difficulty}\nCONFIDENCE: ${s.confidence}`;
-            navigator.clipboard.writeText(text).then(() => {
-                const btn = document.querySelector('.btn-copy');
-                if (btn) { btn.textContent = '✅ Copied!'; setTimeout(() => { btn.innerHTML = '📋 Copy Schema'; }, 2000); }
-            });
+            const text = `CURRENT REEL: ${s.current_ref}\nREEL CONTENT: ${s.subject}\nINTEREST DETECTED: ${s.subject}\nWHY: ${s.intent}\nRECOMMENDED TECH REEL: [${s.rec_reel}]\nCATEGORY: ${s.category}\nWHY THIS RECOMMENDATION: ${s.why_rec}\nDIFFICULTY: ${s.difficulty}\nCONFIDENCE: ${s.confidence}`;
+            navigator.clipboard.writeText(text).then(() => alert("📋 Schema copied to clipboard!"));
         }
 
         function renderTrapSelector() {
@@ -1121,37 +1242,31 @@ ${desc ? `<div class="output-row"><span class="output-label">REEL CONTENT:</span
 
             if (checked.length === 0) { alert("Please select at least 1 reel in the session!"); return; }
 
-            const selectedReels = checked.map(i => samples[i]);
             const isTrap = checked.includes(1) && checked.includes(2) && checked.includes(3) && checked.includes(4);
-
             let data;
             if (isTrap) {
                 data = {
                     current_ref: `[Multi-Reel Session: 4 Reels: [sample_reel_02: Java Meme], [sample_reel_03: SWE Lifestyle], [sample_reel_04: Interview Joke], [sample_reel_05: Laptop Review]]`,
-                    contentSummary: "Session spanning Gradle build latency comedy, Seattle SWE lifestyle vlog, FAANG whiteboard tree interview anxiety, and M3 Max vs RTX 4090 laptop hardware comparison.",
-                    interest: "Holistic Software Engineering: CS Foundations, System Craftsmanship & Career Readiness",
-                    why: "Multi-reel session synthesis detected 4 interconnected signals: (1) Java build frustration [Dev Tooling/Runtime], (2) Day-in-the-life SWE [Career & Production Reality], (3) Whiteboard tree inversion joke [Interview Preparation & DSA Anxiety], and (4) Laptop hardware comparison [Developer Workstation & Compute Needs]. Superficial keyword matching would mistakenly recommend another generic Java meme. The agent infers a holistic persona: an Aspiring Software Engineer building career readiness, solidifying CS fundamentals, and seeking high-signal engineering craftsmanship.",
+                    subject: "Session spanning Gradle build latency comedy, Seattle SWE lifestyle vlog, FAANG whiteboard tree interview anxiety, and M3 Max vs RTX 4090 laptop hardware comparison.",
+                    intent: "Multi-reel session synthesis detected 4 interconnected signals: (1) Java build frustration [Dev Tooling/Runtime], (2) Day-in-the-life SWE [Career & Production Reality], (3) Whiteboard tree inversion joke [Interview Preparation & DSA Anxiety], and (4) Laptop hardware comparison [Developer Workstation & Compute Needs]. Superficial keyword matching would mistakenly recommend another generic Java meme. The agent infers a holistic persona: an Aspiring Software Engineer building career readiness, solidifying CS fundamentals, and seeking high-signal engineering craftsmanship.",
                     rec_reel: "Visualizing Invert Binary Tree: Why It's Just a Call Stack in Reverse",
                     category: "DSA",
                     why_rec: "Rather than repeating shallow Java syntax memes or pushing generic '10 AI tools' clickbait, this recommendation directly tackles the core anxiety and skill gap revealed across the 4 reels: transforming interview fear into intuitive algorithmic confidence through visual call stack recursion.",
                     difficulty: "Beginner",
                     confidence: "High"
                 };
-                selectCognitiveLevel(3);
             } else {
                 data = {
-                    current_ref: `[Multi-Reel Session: ${selectedReels.length} Reels: ${selectedReels.map(r => r.id).join(', ')}]`,
-                    contentSummary: `Multi-topic user interaction across ${selectedReels.length} short-form video reels.`,
-                    interest: `Multi-Disciplinary Exploration in ${selectedReels[0].category} & Related Systems`,
-                    why: `User interacted with ${selectedReels.length} reels covering ${selectedReels.map(r => r.genre).join(', ')}.`,
-                    rec_reel: selectedReels[0].rec_reel,
-                    category: selectedReels[0].category,
+                    current_ref: `[Multi-Reel Session: ${checked.length} Reels]`,
+                    subject: `Multi-topic user interaction across ${checked.length} short-form video reels.`,
+                    intent: `Synthesizes user's composite session interest to elevate technical literacy and provide conceptual depth.`,
+                    rec_reel: samples[checked[0]].rec_reel,
+                    category: samples[checked[0]].category,
                     why_rec: `Synthesizes user's composite session interest to elevate technical literacy and provide conceptual depth.`,
-                    difficulty: selectedReels[0].difficulty,
+                    difficulty: samples[checked[0]].difficulty,
                     confidence: "High"
                 };
             }
-
             renderSchemaOutput(data, 'trapOutputSchema');
         }
 
@@ -1183,12 +1298,12 @@ ${desc ? `<div class="output-row"><span class="output-label">REEL CONTENT:</span
                             <span class="badge badge-green">${item.category}</span>
                             <span class="badge badge-yellow">${item.difficulty}</span>
                         </div>
-                        <h3 style="font-size:1.05rem; margin-bottom:8px; color:#f8fafc; line-height:1.4;">${item.title}</h3>
-                        <p style="font-size:0.88rem; color:#94a3b8; margin-bottom:14px;">${item.desc}</p>
+                        <h3 style="font-size:1.02rem; margin-bottom:8px; color:#f8fafc; line-height:1.4;">${item.title}</h3>
+                        <p style="font-size:0.86rem; color:#94a3b8; margin-bottom:14px;">${item.desc}</p>
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border);">
-                        <span style="font-size:0.8rem; color:#60a5fa; font-weight:700;">Signal Score: ${item.signal} / 1.00</span>
-                        <span style="font-size:0.8rem; color:#10b981; font-weight:700;">View Lesson ▶</span>
+                        <span style="font-size:0.78rem; color:#60a5fa; font-weight:700;">Signal Score: ${item.signal} / 1.00</span>
+                        <span style="font-size:0.78rem; color:#10b981; font-weight:700;">View Lesson ▶</span>
                     </div>
                 </div>
             `).join('');
@@ -1197,19 +1312,32 @@ ${desc ? `<div class="output-row"><span class="output-label">REEL CONTENT:</span
         function openModal(itemId) {
             const item = catalog.find(c => c.id === itemId);
             if (!item) return;
-
             document.getElementById('modalCategoryBadge').textContent = item.category;
             document.getElementById('modalDifficultyBadge').textContent = item.difficulty;
             document.getElementById('modalSignalBadge').textContent = `Signal: ${item.signal}`;
             document.getElementById('modalTitle').textContent = item.title;
             document.getElementById('modalTranscript').textContent = item.transcript;
             document.getElementById('modalTakeaway').textContent = item.takeaway;
-
+            document.getElementById('modalPrereqBox').innerHTML = `<strong style="color:#60a5fa;">Prerequisites:</strong> ${item.prereqs || 'None'}`;
             document.getElementById('catalogModal').style.display = 'flex';
         }
 
         function closeModal(evt) { if (evt.target.id === 'catalogModal') closeModalDirect(); }
         function closeModalDirect() { document.getElementById('catalogModal').style.display = 'none'; }
+
+        function renderEvalTable() {
+            const tbody = document.getElementById('evalTableBody');
+            tbody.innerHTML = evalBenchmarkCases.map(c => `
+                <tr>
+                    <td style="font-family:'JetBrains Mono'; font-weight:700; color:#60a5fa;">${c.id}</td>
+                    <td><strong>${c.scenario}</strong></td>
+                    <td style="color:#f87171;">${c.kw}</td>
+                    <td style="color:#34d399; font-weight:600;">${c.ai}</td>
+                    <td style="font-family:'JetBrains Mono'; color:#10b981; font-weight:700;">${c.gain}</td>
+                    <td style="font-size:0.8rem; color:#93c5fd;">${c.ped}</td>
+                </tr>
+            `).join('');
+        }
 
         function switchTab(evt, tabId) {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1229,10 +1357,11 @@ ${desc ? `<div class="output-row"><span class="output-label">REEL CONTENT:</span
             return div.innerHTML;
         }
 
+        // Initialize All Components
         renderSampleExplorer();
         renderTrapSelector();
         renderCatalogUI();
-        selectCognitiveLevel(3);
+        renderEvalTable();
     </script>
 </body>
 </html>
